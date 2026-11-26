@@ -1,0 +1,26 @@
+{
+  "name": "cinematch-ai-node",
+  "version": "2.0.0",
+  "description": "CineMatch AI: Intelligent Movie Discovery & Personalized Recommendation System (Node.js & Express)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "keywords": [
+    "movie-recommendations",
+    "collaborative-filtering",
+    "content-based-filtering",
+    "svd",
+    "express",
+    "luxury-ui"
+  ],
+  "author": "CineMatch AI Architect",
+  "license": "MIT"
+}
+

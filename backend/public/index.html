@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineMatch AI — 3D Spatial Cinema Discovery</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%2307080F' stroke='%2338BDF8' stroke-width='4'/><text x='50' y='64' font-size='42' text-anchor='middle' fill='%2338BDF8'>✦</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ================================================================= -->
+  <!-- 1. FULL-VIEWPORT (100VH) NON-SCROLLING THEATER STAGE              -->
+  <!-- ================================================================= -->
+  <main class="theater-stage" id="theaterStage">
+
+    <!-- Top Left Minimalist Brand Mark (Zero Clutter) -->
+    <header class="brand-header">
+      <div class="brand-monogram">✦</div>
+      <div class="brand-title-group">
+        <span class="brand-title">CINEMATCH<span class="text-[#38BDF8]">.AI</span></span>
+        <span class="brand-badge">SPATIAL V8</span>
+      </div>
+    </header>
+
+    <!-- TOP 65%: FULL-BLEED WIDESCREEN BACKDROP LAYER -->
+    <div class="backdrop-layer">
+      <img id="heroBackdropImg" src="" alt="Backdrop" class="backdrop-img">
+      <div class="backdrop-vignette"></div>
+      <div class="ambient-glow" id="ambientGlow"></div>
+    </div>
+
+    <!-- Editorial Movie Metadata Dock (Left-Hand Negative Space) -->
+    <div class="hero-editorial-dock" id="heroEditorialDock">
+      
+      <!-- Meta Badge Line -->
+      <div class="editorial-meta-line">
+        <span class="rating-badge" id="heroRatingBadge">★ 8.2</span>
+        <span id="heroYear">2008</span>
+        <span>•</span>
+        <span id="heroRuntime">152 MIN</span>
+        <span>•</span>
+        <span id="heroDirector" class="tracking-wider">CHRISTOPHER NOLAN</span>
+        <span>•</span>
+        <span id="heroGenreBadge" class="genre-pill">SCI-FI / CRIME</span>
+      </div>
+
+      <!-- Large Editorial Title in Cormorant Garamond -->
+      <h1 class="hero-title" id="heroMovieTitle">
+        The Dark Knight
+      </h1>
+
+      <!-- 2-Line Overview Logline -->
+      <p class="hero-logline" id="heroMovieLogline">
+        Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle Gotham's crime syndicates.
+      </p>
+
+      <!-- Key Cast Tags -->
+      <div class="cast-row" id="heroCastRow"></div>
+
+      <!-- Refined Action Buttons -->
+      <div class="hero-action-buttons">
+        <button onclick="App.openTrailerModal()" class="btn-cyan-action">
+          <span>▶</span> Watch Preview
+        </button>
+        <button id="btnToggleWatchlist" onclick="App.toggleActiveWatchlist()" class="btn-ghost-action">
+          <span id="watchlistIcon">+</span> Watchlist
+        </button>
+        <button onclick="App.openSixDegreesForActive()" class="btn-ghost-action" title="Trace 6 Degrees of Cinema">
+          <span>🌐</span> Trace Links
+        </button>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM 35%: INTERACTIVE 3D HORIZONTAL ARC RAIL (No Atom Dots) -->
+    <div class="three-rail-container" id="threeRailContainer"></div>
+
+    <!-- Subtle Rail Navigation Hints -->
+    <div class="rail-nav-hint">
+      <button onclick="Theater3D.stepIndex(-1)" class="rail-arrow-btn" title="Previous Film (Left Arrow)">←</button>
+      <div class="rail-counter" id="railCounter">1 / 15</div>
+      <button onclick="Theater3D.stepIndex(1)" class="rail-arrow-btn" title="Next Film (Right Arrow)">→</button>
+    </div>
+
+    <!-- BOTTOM CENTER: WHISPER-THIN SCENE SEARCH & VIBES CAPSULE -->
+    <div class="bottom-dock-wrapper">
+      <div class="bottom-search-capsule">
+        <span class="text-[#38BDF8] text-sm">🔍</span>
+        <input id="commandSearchInput" type="text" placeholder="Describe a scene, feeling, or film name... (e.g. 'zero gravity fight')" autocomplete="off">
+        
+        <div class="vibe-capsule-divider"></div>
+
+        <div class="vibe-chips-list">
+          <button class="vibe-chip active" data-vibe="all" onclick="App.setVibe('all')">All</button>
+          <button class="vibe-chip" data-vibe="brain_twister" onclick="App.setVibe('brain_twister')">Mind-Bending</button>
+          <button class="vibe-chip" data-vibe="sunday_comfort" onclick="App.setVibe('sunday_comfort')">Comfort</button>
+          <button class="vibe-chip" data-vibe="adrenaline" onclick="App.setVibe('adrenaline')">Adrenaline</button>
+          <button class="vibe-chip" data-vibe="hidden_gem" onclick="App.setVibe('hidden_gem')">Hidden Gems</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+
+  <!-- ================================================================= -->
+  <!-- 2. ULTRA-SLEEK GLASS VERTICAL SIDE DOCK (At the Side of the Page) -->
+  <!-- ================================================================= -->
+  <aside class="side-cinema-dock" id="sideCinemaDock">
+    <div class="side-dock-inner">
+
+      <!-- 1. Theater Stage (Home) -->
+      <button class="side-nav-item active" onclick="App.closeAllDrawers()" data-tooltip="Screening Stage">
+        <span class="side-nav-icon">🎬</span>
+        <span class="side-nav-label">Stage</span>
+      </button>
+
+      <!-- 2. Dual-Film DNA Fusion Lab -->
+      <button class="side-nav-item" onclick="App.openBlendModal()" data-tooltip="Film DNA Blender">
+        <span class="side-nav-icon">🧬</span>
+        <span class="side-nav-label">DNA Fusion</span>
+      </button>
+
+      <!-- 3. Six Degrees of Cinema Quantum Leap -->
+      <button class="side-nav-item" onclick="App.openSixDegreesModal()" data-tooltip="6 Degrees Quantum Leap">
+        <span class="side-nav-icon">🌐</span>
+        <span class="side-nav-label">6 Degrees</span>
+      </button>
+
+      <!-- 4. Cinephile AI Persona Scanner / Wrapped -->
+      <button class="side-nav-item" onclick="App.openWrappedModal()" data-tooltip="Cinephile DNA Persona">
+        <span class="side-nav-icon">🔮</span>
+        <span class="side-nav-label">AI Persona</span>
+      </button>
+
+      <!-- 5. Group Watch-Party Consensus Solver -->
+      <button class="side-nav-item" onclick="App.openWatchPartyModal()" data-tooltip="Watch-Party Consensus">
+        <span class="side-nav-icon">👥</span>
+        <span class="side-nav-label">Watch Party</span>
+      </button>
+
+      <div class="side-dock-divider"></div>
+
+      <!-- 6. VIP Watchlist Collection -->
+      <button class="side-nav-item" onclick="App.openWatchlistDrawer()" data-tooltip="Screening Vault">
+        <span class="side-nav-icon">🔖</span>
+        <span class="side-nav-label">Vault</span>
+        <span id="sideWatchlistCount" class="side-badge">0</span>
+      </button>
+
+    </div>
+  </aside>
+
+
+  <!-- ================================================================= -->
+  <!-- 3. CLEAN SCREENING ROOM ENTRANCE OVERLAY                          -->
+  <!-- ================================================================= -->
+  <div id="loginOverlay" class="login-theater-overlay">
+    <div class="login-glass-card">
+      
+      <div class="login-brand-monogram">✦</div>
+      <h2 class="login-title">CineMatch <span class="text-[#38BDF8]">AI</span></h2>
+      <p class="login-subtitle">
+        Museum-grade 3D spatial cinema discovery engine. Zero vertical photo stacking. Pure Node.js high-performance architecture.
+      </p>
+
+      <div class="space-y-3">
+        <button onclick="App.enterScreeningRoom()" class="btn-cyan-action w-full justify-center py-3 text-xs uppercase tracking-wider">
+          Enter Spatial Screening Room ➔
+        </button>
+        <button onclick="App.enterScreeningRoom()" class="btn-ghost-action w-full justify-center py-2.5 text-xs">
+          Guest VIP Access
+        </button>
+      </div>
+
+      <div class="text-[11px] text-slate-500 font-mono pt-4 text-center">
+        100% Pure Node.js & Express • 3D Curved Horizontal Rail
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ================================================================= -->
+  <!-- 4. MODAL: FILM DNA FUSION LAB (Movie A + Movie B -> Bridge)       -->
+  <!-- ================================================================= -->
+  <div id="blendModal" class="modal-overlay hidden" onclick="App.closeModals(event)">
+    <div class="modal-dialog max-w-xl" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker text-[#38BDF8]">Genetic Cinema Mixer</span>
+          <h3 class="modal-title">Film DNA Fusion Lab</h3>
+        </div>
+        <button onclick="App.closeModals()" class="modal-close-btn">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-400 mb-5 leading-relaxed">
+        Select any two cinematic masterworks to compute their latent vector midpoint and synthesize hybrid bridge films that share their creative DNA.
+      </p>
+
+      <div class="grid grid-cols-2 gap-4 mb-6">
+        <div class="p-3 bg-[#0D101C] rounded-2xl border border-white/5">
+          <label class="block text-[10px] uppercase font-mono text-[#38BDF8] font-bold mb-1.5">Film Alpha</label>
+          <select id="blendMovieA" class="w-full bg-[#141829] border border-white/10 rounded-xl p-2.5 text-xs text-white outline-none focus:border-[#38BDF8]"></select>
+        </div>
+        <div class="p-3 bg-[#0D101C] rounded-2xl border border-white/5">
+          <label class="block text-[10px] uppercase font-mono text-[#818CF8] font-bold mb-1.5">Film Beta</label>
+          <select id="blendMovieB" class="w-full bg-[#141829] border border-white/10 rounded-xl p-2.5 text-xs text-white outline-none focus:border-[#818CF8]"></select>
+        </div>
+      </div>
+
+      <button onclick="App.executeBlend()" class="btn-cyan-action w-full justify-center py-3 text-xs uppercase tracking-wider mb-5">
+        ✦ Synthesize Bridge Masterpieces
+      </button>
+
+      <!-- Results Container -->
+      <div id="blendResultsContainer" class="hidden space-y-3 pt-3 border-t border-white/5">
+        <div class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Discovered Bridge Films:</div>
+        <div id="blendResultsList" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================================================================= -->
+  <!-- 5. MODAL: SIX DEGREES OF CINEMATIC SEPARATION (Quantum Leap)      -->
+  <!-- ================================================================= -->
+  <div id="sixDegreesModal" class="modal-overlay hidden" onclick="App.closeModals(event)">
+    <div class="modal-dialog max-w-2xl" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker text-[#818CF8]">Graph Kinship Pathfinder</span>
+          <h3 class="modal-title">6 Degrees of Cinema</h3>
+        </div>
+        <button onclick="App.closeModals()" class="modal-close-btn">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-400 mb-5 leading-relaxed">
+        Trace the invisible directorial, cast, and thematic quantum leaps connecting any two movies in the cinematic universe.
+      </p>
+
+      <div class="grid grid-cols-2 gap-4 mb-5">
+        <div>
+          <label class="block text-[10px] uppercase font-mono text-slate-400 mb-1">Starting Film</label>
+          <select id="pathStartMovie" class="w-full bg-[#141829] border border-white/10 rounded-xl p-2.5 text-xs text-white outline-none focus:border-[#38BDF8]"></select>
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase font-mono text-slate-400 mb-1">Target Film</label>
+          <select id="pathTargetMovie" class="w-full bg-[#141829] border border-white/10 rounded-xl p-2.5 text-xs text-white outline-none focus:border-[#818CF8]"></select>
+        </div>
+      </div>
+
+      <button onclick="App.executeSixDegrees()" class="btn-cyan-action w-full justify-center py-2.5 text-xs uppercase tracking-wider mb-5">
+        🌐 Trace Quantum Path
+      </button>
+
+      <!-- Path Visualizer -->
+      <div id="pathResultsContainer" class="hidden">
+        <div class="flex items-center justify-between pb-2 mb-3 border-b border-white/5">
+          <span class="text-xs font-mono text-[#38BDF8]" id="pathHopCount">2 HOPS FOUND</span>
+          <span class="text-[11px] text-slate-500 font-mono">BREADTH-FIRST SEARCH</span>
+        </div>
+        <div id="pathTimeline" class="space-y-3 max-h-[45vh] overflow-y-auto pr-2"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================================================================= -->
+  <!-- 6. MODAL: CINEPHILE AI PERSONA SCANNER / WRAPPED                  -->
+  <!-- ================================================================= -->
+  <div id="wrappedModal" class="modal-overlay hidden" onclick="App.closeModals(event)">
+    <div class="modal-dialog max-w-lg" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker text-[#A855F7]">Dynamic Taste Profile</span>
+          <h3 class="modal-title">Cinephile Archetype</h3>
+        </div>
+        <button onclick="App.closeModals()" class="modal-close-btn">✕</button>
+      </div>
+
+      <div id="wrappedContent" class="space-y-4">
+        <!-- Persona Card -->
+        <div class="p-5 rounded-2xl bg-gradient-to-br from-[#12162B] to-[#0A0D17] border border-white/10 relative overflow-hidden">
+          <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-[#818CF8]/10 rounded-full blur-2xl"></div>
+
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-12 h-12 rounded-xl bg-[#38BDF8]/10 border border-[#38BDF8]/30 flex items-center justify-center text-xl">
+              🕶️
+            </div>
+            <div>
+              <div class="text-[10px] font-mono uppercase text-[#38BDF8] font-bold" id="wrappedTier">Obsidian VIP Cinephile</div>
+              <h4 class="text-xl font-serif text-white" id="wrappedArchetype">Neo-Noir Auteur</h4>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-300 leading-relaxed mb-4" id="wrappedBio">
+            Drawn to labyrinthine mind-benders, philosophical dilemmas, and the intricate masterworks of visionary directors.
+          </p>
+
+          <!-- DNA Radar Progress Bars -->
+          <div class="space-y-2 pt-3 border-t border-white/5">
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                <span>Sci-Fi & Complexity</span>
+                <span class="font-mono text-[#38BDF8]">38%</span>
+              </div>
+              <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                <div class="h-full bg-[#38BDF8] rounded-full" style="width: 38%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                <span>Crime & Atmospheric Noir</span>
+                <span class="font-mono text-[#818CF8]">32%</span>
+              </div>
+              <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                <div class="h-full bg-[#818CF8] rounded-full" style="width: 32%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                <span>Psychological Depth</span>
+                <span class="font-mono text-[#A855F7]">20%</span>
+              </div>
+              <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                <div class="h-full bg-[#A855F7] rounded-full" style="width: 20%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-white/5 flex justify-between items-center text-[11px] text-slate-400 font-mono">
+            <span>KEY INFLUENCE: <strong class="text-white" id="wrappedDirector">C. Nolan</strong></span>
+            <span>MATCH ACCURACY: <strong class="text-[#10B981]">94.8%</strong></span>
+          </div>
+        </div>
+
+        <button onclick="App.closeModals()" class="btn-ghost-action w-full justify-center text-xs py-2.5">
+          Close Persona
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================================================================= -->
+  <!-- 7. MODAL: GROUP WATCH-PARTY CONSENSUS ROOM                        -->
+  <!-- ================================================================= -->
+  <div id="watchPartyModal" class="modal-overlay hidden" onclick="App.closeModals(event)">
+    <div class="modal-dialog max-w-lg" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker text-[#10B981]">Zero-Debate Group Resolver</span>
+          <h3 class="modal-title">Watch-Party Consensus</h3>
+        </div>
+        <button onclick="App.closeModals()" class="modal-close-btn">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-400 mb-4 leading-relaxed">
+        Eliminate endless movie-night arguments. Generate a room code for your group and compute the mathematically optimal film with 100% mutual consensus.
+      </p>
+
+      <div class="p-4 bg-[#0E1222] rounded-2xl border border-white/5 mb-5 flex items-center justify-between">
+        <div>
+          <div class="text-[10px] uppercase font-mono text-slate-400">Sync Room Code</div>
+          <div class="text-2xl font-mono font-bold text-[#38BDF8] tracking-widest" id="roomCodeDisplay">7842</div>
+        </div>
+        <button onclick="App.createWatchPartyRoom()" class="btn-cyan-action text-xs py-2 px-4">
+          Generate New Room
+        </button>
+      </div>
+
+      <div class="space-y-3 mb-5">
+        <div class="text-[11px] font-mono text-slate-400 uppercase">Attendees Connected (3):</div>
+        <div class="flex gap-2">
+          <span class="px-2.5 py-1 bg-white/5 border border-white/10 rounded-full text-[11px] text-white">👤 You (Host)</span>
+          <span class="px-2.5 py-1 bg-white/5 border border-white/10 rounded-full text-[11px] text-slate-300">👤 Alex (Sci-Fi)</span>
+          <span class="px-2.5 py-1 bg-white/5 border border-white/10 rounded-full text-[11px] text-slate-300">👤 Sarah (Crime)</span>
+        </div>
+      </div>
+
+      <button onclick="App.resolveWatchParty()" class="btn-cyan-action w-full justify-center py-3 text-xs uppercase tracking-wider mb-3">
+        ⚡ Solve Group Consensus
+      </button>
+
+      <div id="partyWinnerBox" class="hidden p-4 rounded-xl bg-gradient-to-r from-[#10B981]/15 to-[#38BDF8]/15 border border-[#10B981]/30">
+        <div class="text-[10px] font-mono text-[#10B981] font-bold uppercase mb-1">Pareto-Optimal Consensus Winner:</div>
+        <div class="text-lg font-serif text-white font-bold" id="partyWinnerTitle">Inception (2010)</div>
+        <div class="text-xs text-slate-300 mt-1" id="partyWinnerQuote">100% Group Match! Highest mutual enjoyment index across all attendees.</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================================================================= -->
+  <!-- 8. MODAL: CINEMA PREVIEW & TRAILER OVERVIEW                       -->
+  <!-- ================================================================= -->
+  <div id="trailerModal" class="modal-overlay hidden" onclick="App.closeModals(event)">
+    <div class="modal-dialog max-w-xl" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title font-serif" id="trailerMovieTitle">Movie Preview</h3>
+        <button onclick="App.closeModals()" class="modal-close-btn">✕</button>
+      </div>
+
+      <div class="space-y-4 text-xs text-slate-300">
+        <div id="trailerMovieMeta" class="text-[#38BDF8] font-mono">★ 8.2 • 2008 • 152 MIN • DIRECTED BY CHRISTOPHER NOLAN</div>
+        
+        <p id="trailerMovieOverview" class="leading-relaxed text-slate-300 text-sm"></p>
+
+        <div class="p-3 bg-white/5 rounded-xl border border-white/5 space-y-2">
+          <div class="text-[10px] text-slate-400 font-mono uppercase font-bold">Featured Lead Cast:</div>
+          <div id="trailerMovieCast" class="text-white font-medium"></div>
+        </div>
+
+        <div class="pt-2 flex justify-between items-center">
+          <button onclick="App.loadAsAnchorFromModal()" class="btn-cyan-action text-xs py-2 px-4">
+            ✦ Set as Spatial Anchor
+          </button>
+          <button onclick="App.closeModals()" class="btn-ghost-action text-xs py-2 px-5">
+            Return to Stage
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================================================================= -->
+  <!-- 9. SLIDE-OVER SCREENING VAULT (WATCHLIST) DRAWER                  -->
+  <!-- ================================================================= -->
+  <div id="watchlistDrawer" class="watchlist-drawer">
+    <div>
+      <div class="flex justify-between items-center border-b border-white/10 pb-4 mb-4">
+        <div>
+          <span class="text-[10px] font-mono uppercase text-[#38BDF8] font-bold">Curated Selection</span>
+          <h3 class="font-serif text-2xl text-white">Screening Vault</h3>
+        </div>
+        <button onclick="App.closeWatchlistDrawer()" class="modal-close-btn">✕</button>
+      </div>
+
+      <div id="watchlistContainer" class="overflow-y-auto max-h-[75vh] space-y-3 pr-1"></div>
+    </div>
+
+    <button onclick="App.closeWatchlistDrawer()" class="btn-ghost-action w-full justify-center text-xs py-2.5">
+      Return to Screening Stage
+    </button>
+  </div>
+
+
+  <!-- Application Scripts -->
+  <script src="theater3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

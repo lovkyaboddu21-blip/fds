@@ -1,0 +1,336 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-page: #FFFFFF;
+    --card-bg: #FFFFFF;
+    --border-light: #E5E7EB;
+    --text-primary: #111827;
+    --text-muted: #6B7280;
+    --tastedive-coral: #E75A3C;
+    --tastedive-teal: #00D1B2;
+    --tastedive-blue: #0084FF;
+  }
+
+  html, body, #root {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+    background-color: #FAFAFC;
+    color: #0F172A;
+    color-scheme: light;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* High-Impact Hollywood & Cinema Display Typography */
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Urbanist', 'Outfit', 'Plus Jakarta Sans', -apple-system, sans-serif;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    color: #0F172A;
+  }
+
+  /* Dynamic Preset Overrides (Applied cleanly to headings without destructive * !important) */
+  body.font-urbanist h1, body.font-urbanist h2, body.font-urbanist h3, body.font-urbanist h4, body.font-urbanist .font-display {
+    font-family: 'Urbanist', sans-serif !important;
+    letter-spacing: -0.028em;
+  }
+  body.font-outfit h1, body.font-outfit h2, body.font-outfit h3, body.font-outfit h4, body.font-outfit .font-display {
+    font-family: 'Outfit', sans-serif !important;
+    letter-spacing: -0.02em;
+  }
+  body.font-jakarta h1, body.font-jakarta h2, body.font-jakarta h3, body.font-jakarta h4, body.font-jakarta .font-display {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    letter-spacing: -0.02em;
+  }
+  body.font-inter h1, body.font-inter h2, body.font-inter h3, body.font-inter h4, body.font-inter .font-display {
+    font-family: 'Inter', sans-serif !important;
+    letter-spacing: -0.015em;
+  }
+
+  /* Smooth, legible numbers and badge labels */
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Card Micro-Interactions & Luxury Effects */
+.card-glow-hover {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.card-glow-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -15px rgba(231, 90, 60, 0.2), 0 0 0 1px rgba(231, 90, 60, 0.25);
+}
+
+/* Diagonal Sheen Shimmer Effect */
+.sheen-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen-effect::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(28deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.sheen-effect:hover::after {
+  opacity: 1;
+  animation: sweepSheen 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes sweepSheen {
+  0% {
+    left: -60%;
+  }
+  100% {
+    left: 140%;
+  }
+}
+
+/* Aspect ratio utility for posters */
+.aspect-poster {
+  aspect-ratio: 2 / 3;
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes shimmerMove {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Orbiting Laser Ring */
+@keyframes spinRing {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-spin-ring {
+  animation: spinRing 28s linear infinite;
+}
+
+/* Neon Glow Button */
+.btn-laser-glow {
+  background: linear-gradient(135deg, #FF007A 0%, #D946EF 50%, #7928CA 100%);
+  box-shadow: 0 4px 20px rgba(255, 0, 122, 0.45), 0 2px 10px rgba(147, 51, 234, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-laser-glow:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 30px rgba(255, 0, 122, 0.7), 0 4px 20px rgba(147, 51, 234, 0.55);
+}
+
+.btn-laser-glow:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Clean TasteDive Range Slider */
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #E2E8F0;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #E75A3C;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  border: 2px solid #FFFFFF;
+  transition: transform 0.15s ease;
+}
+
+input[type=range]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* ========================================================================= */
+/* CINEMATIC LANDING ANIMATIONS (Marquee, Ambient Aurora, Floating Cards)     */
+/* ========================================================================= */
+@keyframes marqueeTrack {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeTrack 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(25px, -18px) scale(1.08); }
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(-20px, 18px) scale(0.95); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 12s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 14s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient-text {
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite;
+}
+
+.card-lift-hover {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.card-lift-hover:hover {
+  transform: translateY(-4px) scale(1.01);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0C0A14;
+}
+::-webkit-scrollbar-thumb {
+  background: #271E36;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D946EF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ========================================================================= */
+/* TRUE CINEMA DARK MODE (Comprehensive Full-Page Overrides)                  */
+/* ========================================================================= */
+html.dark,
+html.dark body,
+html.dark #root,
+html.dark main {
+  background-color: #07090E !important;
+  color: #F8FAFC !important;
+  color-scheme: dark !important;
+}
+
+html.dark .bg-white {
+  background-color: #0F131D !important;
+  color: #F8FAFC !important;
+}
+
+html.dark .bg-\[\#FAFAFC\],
+html.dark .bg-\[\#F8F9FA\],
+html.dark .bg-\[\#F1F3F5\],
+html.dark .bg-slate-50,
+html.dark .bg-slate-100 {
+  background-color: #141824 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5,
+html.dark h6,
+html.dark .font-display,
+html.dark .text-slate-900 {
+  color: #F8FAFC !important;
+}
+
+html.dark .text-slate-800,
+html.dark .text-slate-700 {
+  color: #CBD5E1 !important;
+}
+
+html.dark .text-slate-600 {
+  color: #94A3B8 !important;
+}
+
+html.dark .text-slate-500 {
+  color: #64748B !important;
+}
+
+html.dark .border-slate-200,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-200\/90,
+html.dark .border-slate-100 {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #141824 !important;
+  color: #F8FAFC !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}

@@ -1,0 +1,4900 @@
+{
+  "19995": [
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0877,
+      "reasons": [
+        "Shared themes in Action, Science Fiction"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0468,
+      "reasons": [
+        "Shared themes in Fantasy"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0416,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0383,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0341,
+      "reasons": [
+        "Shared themes in Action, Science Fiction"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.034,
+      "reasons": [
+        "Shared themes in Action, Science Fiction"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.0312,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.03,
+      "reasons": [
+        "Shared themes in Action, Science Fiction"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0239,
+      "reasons": [
+        "Directed by James Cameron"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.0238,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.0225,
+      "reasons": [
+        "Shared themes in Science Fiction, Adventure"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0185,
+      "reasons": [
+        "Shared themes in Science Fiction, Adventure"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.0092,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "155": [
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.3932,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Starring Christian Bale",
+        "Shared themes in Action, Drama"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0775,
+      "reasons": [
+        "Shared themes in Drama, Crime"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0637,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Starring Christian Bale",
+        "Shared themes in Drama, Thriller"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0621,
+      "reasons": [
+        "Shared themes in Thriller, Crime"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0541,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0498,
+      "reasons": [
+        "Shared themes in Crime, Thriller"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.044,
+      "reasons": [
+        "Shared themes in Action, Drama"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0388,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0359,
+      "reasons": [
+        "Shared themes in Drama, Crime"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0275,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Shared themes in Thriller"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0275,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0242,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.023,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0226,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.02,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0141,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0093,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0092,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0086,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.007,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.007,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0064,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "27205": [
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0573,
+      "reasons": [
+        "Starring Leonardo DiCaprio"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.036,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Shared themes in Science Fiction, Adventure"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.034,
+      "reasons": [
+        "Shared themes in Action, Science Fiction"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0336,
+      "reasons": [
+        "Shared themes in Action, Science Fiction"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0295,
+      "reasons": [
+        "Shared themes in Action, Science Fiction"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0262,
+      "reasons": [
+        "Starring Leonardo DiCaprio"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0252,
+      "reasons": [
+        "Shared themes in Action, Science Fiction"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.0234,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.023,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0209,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.0202,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0192,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0183,
+      "reasons": [
+        "Shared themes in Science Fiction, Adventure"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0171,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0166,
+      "reasons": [
+        "Directed by Christopher Nolan"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0158,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0146,
+      "reasons": [
+        "Directed by Christopher Nolan"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0143,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "157336": [
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.0387,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Starring Anne Hathaway",
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.036,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Shared themes in Science Fiction, Adventure"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0291,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0237,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0229,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0225,
+      "reasons": [
+        "Shared themes in Science Fiction, Adventure"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0222,
+      "reasons": [
+        "Shared themes in Science Fiction, Adventure"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.02,
+      "reasons": [
+        "Shared themes in Adventure, Drama"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.02,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0196,
+      "reasons": [
+        "Shared themes in Science Fiction, Adventure"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.017,
+      "reasons": [
+        "Shared themes in Science Fiction, Adventure"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0136,
+      "reasons": [
+        "Directed by Christopher Nolan"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0135,
+      "reasons": [
+        "Shared themes in Science Fiction"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0102,
+      "reasons": [
+        "Shared themes in Adventure"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0094,
+      "reasons": [
+        "Shared themes in Adventure"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0085,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0075,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0069,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0069,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0063,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0063,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "49026": [
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.3932,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Starring Christian Bale",
+        "Shared themes in Action, Crime"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0712,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Starring Christian Bale",
+        "Shared themes in Drama, Thriller"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0527,
+      "reasons": [
+        "Shared themes in Drama, Crime"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0413,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0409,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.0387,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Starring Anne Hathaway",
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0326,
+      "reasons": [
+        "Shared themes in Thriller, Crime"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0312,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0291,
+      "reasons": [
+        "Shared themes in Crime, Thriller"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0241,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.024,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Shared themes in Thriller"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.024,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0225,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0202,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.019,
+      "reasons": [
+        "Shared themes in Drama, Crime"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.0167,
+      "reasons": [
+        "Shared themes in Action, Drama"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0136,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0075,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0075,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0061,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0061,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0057,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "24428": [
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.2188,
+      "reasons": [
+        "Directed by Joss Whedon",
+        "Starring Robert Downey Jr., Mark Ruffalo",
+        "Shared themes in Action, Science Fiction"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0609,
+      "reasons": [
+        "Shared themes in Science Fiction, Adventure"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0341,
+      "reasons": [
+        "Shared themes in Action, Science Fiction"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0336,
+      "reasons": [
+        "Shared themes in Action, Science Fiction"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.0275,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0271,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0252,
+      "reasons": [
+        "Shared themes in Action, Science Fiction"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0247,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.024,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.0235,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.0222,
+      "reasons": [
+        "Shared themes in Science Fiction, Adventure"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0209,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0193,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "99861": [
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.2188,
+      "reasons": [
+        "Directed by Joss Whedon",
+        "Starring Robert Downey Jr., Mark Ruffalo",
+        "Shared themes in Action, Science Fiction"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0458,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.0413,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.03,
+      "reasons": [
+        "Shared themes in Action, Science Fiction"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0295,
+      "reasons": [
+        "Shared themes in Action, Science Fiction"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.0242,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0222,
+      "reasons": [
+        "Shared themes in Action, Science Fiction"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.0206,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.0196,
+      "reasons": [
+        "Shared themes in Science Fiction, Adventure"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0184,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0184,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.017,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0161,
+      "reasons": [
+        "Shared themes in Science Fiction, Adventure"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "680": [
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0672,
+      "reasons": [
+        "Shared themes in Crime"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.0621,
+      "reasons": [
+        "Shared themes in Thriller, Crime"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.047,
+      "reasons": [
+        "Shared themes in Thriller, Crime"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.033,
+      "reasons": [
+        "Shared themes in Thriller"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.0326,
+      "reasons": [
+        "Shared themes in Thriller, Crime"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0281,
+      "reasons": [
+        "Directed by Quentin Tarantino"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0267,
+      "reasons": [
+        "Shared themes in Crime"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0247,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.0229,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0229,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.019,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0147,
+      "reasons": [
+        "Shared themes in Thriller"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "68718": [
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.1075,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0771,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.0541,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0357,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0299,
+      "reasons": [
+        "Starring Leonardo DiCaprio",
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0281,
+      "reasons": [
+        "Directed by Quentin Tarantino"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0275,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0262,
+      "reasons": [
+        "Starring Leonardo DiCaprio"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0239,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0171,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0102,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0085,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.0085,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0084,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0077,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.0075,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "550": [
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0612,
+      "reasons": [
+        "Directed by David Fincher",
+        "Starring Brad Pitt"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0291,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0291,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0253,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0229,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0208,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.0085,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0084,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0083,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.007,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0069,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.0069,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0063,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0063,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.0061,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "603": [
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0877,
+      "reasons": [
+        "Shared themes in Action, Science Fiction"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0733,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.049,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.0388,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0301,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0301,
+      "reasons": [
+        "Starring Carrie-Anne Moss"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0286,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0252,
+      "reasons": [
+        "Shared themes in Action, Science Fiction"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0252,
+      "reasons": [
+        "Shared themes in Action, Science Fiction"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.0241,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0222,
+      "reasons": [
+        "Shared themes in Action, Science Fiction"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0182,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.0135,
+      "reasons": [
+        "Shared themes in Science Fiction"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.0123,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0111,
+      "reasons": [
+        "Shared themes in Science Fiction"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0101,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "597": [
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0733,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0573,
+      "reasons": [
+        "Starring Leonardo DiCaprio"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0417,
+      "reasons": [
+        "Shared themes in Romance, Drama"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.0409,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0344,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0299,
+      "reasons": [
+        "Starring Leonardo DiCaprio",
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0292,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0239,
+      "reasons": [
+        "Directed by James Cameron"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0214,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.0078,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.0064,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.0063,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0063,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0059,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "13": [
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0458,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0417,
+      "reasons": [
+        "Shared themes in Romance, Drama"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0391,
+      "reasons": [
+        "Starring Tom Hanks",
+        "Shared themes in Comedy"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0292,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0286,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0236,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0211,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0197,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.019,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0158,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.0086,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0085,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0083,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.007,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.0069,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0069,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.0061,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "278": [
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0847,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0597,
+      "reasons": [
+        "Shared themes in Drama, Crime"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0513,
+      "reasons": [
+        "Starring Morgan Freeman",
+        "Shared themes in Crime"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0457,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.0359,
+      "reasons": [
+        "Shared themes in Drama, Crime"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0357,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0317,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0291,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0267,
+      "reasons": [
+        "Shared themes in Crime"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0236,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0226,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0214,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.019,
+      "reasons": [
+        "Shared themes in Drama, Crime"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0171,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.0093,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.009,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.0075,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "238": [
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.0775,
+      "reasons": [
+        "Shared themes in Drama, Crime"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0672,
+      "reasons": [
+        "Shared themes in Crime"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0645,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0597,
+      "reasons": [
+        "Shared themes in Drama, Crime"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.0527,
+      "reasons": [
+        "Shared themes in Drama, Crime"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.046,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0449,
+      "reasons": [
+        "Shared themes in Crime"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0344,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0249,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0197,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0143,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0077,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0075,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.0063,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0063,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0059,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "129": [
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0923,
+      "reasons": [
+        "Shared themes in Fantasy"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0645,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.049,
+      "reasons": [
+        "Shared themes in Animation, Family"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0468,
+      "reasons": [
+        "Shared themes in Fantasy"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.0439,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0271,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0226,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0208,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0184,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0182,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.018,
+      "reasons": [
+        "Shared themes in Fantasy"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.0136,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "862": [
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0847,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.049,
+      "reasons": [
+        "Shared themes in Animation, Family"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0391,
+      "reasons": [
+        "Starring Tom Hanks",
+        "Shared themes in Comedy"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0249,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0239,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0233,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0198,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0184,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.017,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "329": [
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0609,
+      "reasons": [
+        "Shared themes in Science Fiction, Adventure"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0209,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0209,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0196,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0185,
+      "reasons": [
+        "Shared themes in Science Fiction, Adventure"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0183,
+      "reasons": [
+        "Shared themes in Science Fiction, Adventure"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0171,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.017,
+      "reasons": [
+        "Shared themes in Science Fiction, Adventure"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0161,
+      "reasons": [
+        "Shared themes in Science Fiction, Adventure"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.0141,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0131,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0111,
+      "reasons": [
+        "Shared themes in Science Fiction"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.0094,
+      "reasons": [
+        "Shared themes in Adventure"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0084,
+      "reasons": [
+        "Shared themes in Adventure"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0077,
+      "reasons": [
+        "Shared themes in Adventure"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "98": [
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.1075,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0575,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.046,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.044,
+      "reasons": [
+        "Shared themes in Action, Drama"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0439,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0241,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0238,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0235,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0234,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0222,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0206,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.02,
+      "reasons": [
+        "Shared themes in Adventure, Drama"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.017,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.0167,
+      "reasons": [
+        "Shared themes in Action, Drama"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0123,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0103,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0094,
+      "reasons": [
+        "Shared themes in Adventure"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0093,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0086,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0085,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0081,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0078,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "489": [
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0317,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0292,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.0291,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0291,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0275,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.0226,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0131,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.0081,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0078,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0059,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0059,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.0057,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "77": [
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0771,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0765,
+      "reasons": [
+        "Shared themes in Mystery, Thriller"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0578,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Shared themes in Mystery, Thriller"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.0575,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0457,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.033,
+      "reasons": [
+        "Shared themes in Thriller"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0301,
+      "reasons": [
+        "Starring Carrie-Anne Moss"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.0275,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Shared themes in Thriller"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0253,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.024,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Shared themes in Thriller"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0211,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0209,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0146,
+      "reasons": [
+        "Directed by Christopher Nolan"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.0136,
+      "reasons": [
+        "Directed by Christopher Nolan"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "1124": [
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.1173,
+      "reasons": [
+        "Shared themes in Mystery, Thriller"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.0712,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Starring Christian Bale",
+        "Shared themes in Drama, Thriller"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.0637,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Starring Christian Bale",
+        "Shared themes in Drama, Thriller"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0578,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Shared themes in Mystery, Thriller"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.049,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0292,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.0237,
+      "reasons": [
+        "Directed by Christopher Nolan",
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0233,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0196,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0194,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0184,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0166,
+      "reasons": [
+        "Directed by Christopher Nolan"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0147,
+      "reasons": [
+        "Shared themes in Thriller"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.0103,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0102,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.009,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0083,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0083,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0078,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0075,
+      "reasons": [
+        "Shared themes in Drama"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "807": [
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.1173,
+      "reasons": [
+        "Shared themes in Mystery, Thriller"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0765,
+      "reasons": [
+        "Shared themes in Mystery, Thriller"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0612,
+      "reasons": [
+        "Directed by David Fincher",
+        "Starring Brad Pitt"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0513,
+      "reasons": [
+        "Starring Morgan Freeman",
+        "Shared themes in Crime"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.0498,
+      "reasons": [
+        "Shared themes in Crime, Thriller"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.047,
+      "reasons": [
+        "Shared themes in Thriller, Crime"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0449,
+      "reasons": [
+        "Shared themes in Crime"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.0291,
+      "reasons": [
+        "Shared themes in Crime, Thriller"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0209,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "120": [
+    {
+      "id": 122,
+      "title": "The Lord of the Rings: The Return of the King",
+      "score": 0.2288,
+      "reasons": [
+        "Directed by Peter Jackson",
+        "Starring Elijah Wood, Ian McKellen, Viggo Mortensen",
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.0923,
+      "reasons": [
+        "Shared themes in Fantasy"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0416,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0301,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.0241,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.0225,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0209,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0209,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0194,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.0184,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.0102,
+      "reasons": [
+        "Shared themes in Adventure"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.0093,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0084,
+      "reasons": [
+        "Shared themes in Adventure"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ],
+  "122": [
+    {
+      "id": 120,
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "score": 0.2288,
+      "reasons": [
+        "Directed by Peter Jackson",
+        "Starring Elijah Wood, Ian McKellen, Viggo Mortensen",
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 19995,
+      "title": "Avatar",
+      "score": 0.0383,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 98,
+      "title": "Gladiator",
+      "score": 0.0222,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 862,
+      "title": "Toy Story",
+      "score": 0.0198,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 24428,
+      "title": "The Avengers",
+      "score": 0.0193,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 27205,
+      "title": "Inception",
+      "score": 0.0192,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Spirited Away",
+      "score": 0.018,
+      "reasons": [
+        "Shared themes in Fantasy"
+      ]
+    },
+    {
+      "id": 99861,
+      "title": "Avengers: Age of Ultron",
+      "score": 0.017,
+      "reasons": [
+        "Shared themes in Action, Adventure"
+      ]
+    },
+    {
+      "id": 603,
+      "title": "The Matrix",
+      "score": 0.0101,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 157336,
+      "title": "Interstellar",
+      "score": 0.0094,
+      "reasons": [
+        "Shared themes in Adventure"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "The Dark Knight",
+      "score": 0.0086,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 329,
+      "title": "Jurassic Park",
+      "score": 0.0077,
+      "reasons": [
+        "Shared themes in Adventure"
+      ]
+    },
+    {
+      "id": 49026,
+      "title": "The Dark Knight Rises",
+      "score": 0.0075,
+      "reasons": [
+        "Shared themes in Action"
+      ]
+    },
+    {
+      "id": 807,
+      "title": "Se7en",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 1124,
+      "title": "The Prestige",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 77,
+      "title": "Memento",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 489,
+      "title": "Good Will Hunting",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 550,
+      "title": "Fight Club",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 68718,
+      "title": "Django Unchained",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Forrest Gump",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 238,
+      "title": "The Godfather",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 278,
+      "title": "The Shawshank Redemption",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 597,
+      "title": "Titanic",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    },
+    {
+      "id": 680,
+      "title": "Pulp Fiction",
+      "score": 0.0,
+      "reasons": [
+        "Thematic story resonance & pacing"
+      ]
+    }
+  ]
+}

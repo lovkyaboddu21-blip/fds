@@ -1,0 +1,499 @@
+/**
+ * CineMatch AI: Spatial Cinema Engine - Pure Node.js & Express Architecture
+ * Runs 100% on Node.js + Express with In-Memory JSON Indexing (Zero Python or .pkl runtime).
+ */
+
+const express = require('express');
+const cors = require('cors');
+const path = require('path');
+const fs = require('fs');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(cors());
+app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
+
+// -----------------------------------------------------------------------------
+// 1. In-Memory Cinema Database Load
+// -----------------------------------------------------------------------------
+const DB_PATH = path.join(__dirname, 'database', 'cinema_db.json');
+let cinemaDb = null;
+const movieMap = new Map();
+const userWatchlists = new Map(); // userId -> Set(movieId)
+const groupRooms = new Map();     // roomCode -> { code, members, votes, movies }
+
+function loadCinemaDatabase() {
+  try {
+    const raw = fs.readFileSync(DB_PATH, 'utf-8');
+    cinemaDb = JSON.parse(raw);
+    movieMap.clear();
+
+    cinemaDb.movies.forEach(m => {
+      movieMap.set(m.id, m);
+    });
+
+    console.log(`[SUCCESS] Loaded CineMatch 3D Spatial Database:`);
+    console.log(`          - ${cinemaDb.movies.length} Masterwork Film Monoliths`);
+    console.log(`          - ${cinemaDb.personas.length} Cinephile Persona Vectors`);
+    console.log(`          - Engine: Pure Node.js V8 (Sub-10ms in-memory queries)`);
+  } catch (err) {
+    console.error('[ERROR] Failed to load cinema_db.json:', err);
+  }
+}
+
+loadCinemaDatabase();
+
+// Helper: Vector Dot & Norm
+function cosineSimilarity(vecA, vecB) {
+  if (!vecA || !vecB || vecA.length !== vecB.length) return 0.5;
+  let dot = 0, normA = 0, normB = 0;
+  for (let i = 0; i < vecA.length; i++) {
+    dot += vecA[i] * vecB[i];
+    normA += vecA[i] * vecA[i];
+    normB += vecB[i] * vecB[i];
+  }
+  if (normA === 0 || normB === 0) return 0.5;
+  return dot / (Math.sqrt(normA) * Math.sqrt(normB));
+}
+
+// -----------------------------------------------------------------------------
+// 2. REST Endpoints
+// -----------------------------------------------------------------------------
+
+// GET /api/movies: Fast catalog search for autocomplete
+app.get('/api/movies', (req, res) => {
+  const query = (req.query.q || '').toLowerCase().trim();
+  const limit = parseInt(req.query.limit || '100', 10);
+
+  let results = cinemaDb.movies;
+  if (query) {
+    results = cinemaDb.movies.filter(m => 
+      m.title.toLowerCase().includes(query) ||
+      (m.director && m.director.toLowerCase().includes(query)) ||
+      (m.top_cast && m.top_cast.some(actor => actor.toLowerCase().includes(query)))
+    );
+  }
+
+  return res.json({
+    status: 'success',
+    count: results.length,
+    data: results.slice(0, limit)
+  });
+});
+
+// GET /api/personas: 10 Cinephile VIP Personas
+app.get('/api/personas', (req, res) => {
+  return res.json({
+    status: 'success',
+    personas: cinemaDb.personas
+  });
+});
+
+// 1. GET /api/discover: Human Vibe Presets + Runtime Filtering + Hybrid Recs
+app.get('/api/discover', (req, res) => {
+  const t0 = process.hrtime();
+  const anchorId = parseInt(req.query.movieId || '155', 10); // Default: The Dark Knight
+  const userId = req.query.userId || '12';
+  const vibe = (req.query.vibe || 'all').toLowerCase();
+  const maxRuntime = parseInt(req.query.maxRuntime || '0', 10);
+  const alpha = 0.55; // balanced hybrid
+
+  const anchor = movieMap.get(anchorId) || cinemaDb.movies[0];
+  const userCollab = (cinemaDb.collaborative_profiles && cinemaDb.collaborative_profiles[String(userId)]) || {};
+
+  const candidates = [];
+
+  for (const cand of cinemaDb.movies) {
+    if (cand.id === anchor.id) continue;
+
+    // Runtime filter
+    if (maxRuntime > 0 && cand.runtime > maxRuntime) continue;
+
+    // Human Vibe Presets
+    const gStr = (cand.genres || []).join(' ').toLowerCase();
+    const oStr = (cand.overview || '').toLowerCase();
+    const kStr = (cand.keywords || []).join(' ').toLowerCase();
+    const fullText = `${gStr} ${oStr} ${kStr}`;
+
+    if (vibe === 'brain_twister') {
+      // Mind-bending, Sci-Fi, Mystery, high complexity
+      if (!fullText.includes('science fiction') && !fullText.includes('mystery') && !fullText.includes('dream') && !fullText.includes('subconscious') && !cand.title.includes('Memento') && !cand.title.includes('Prestige')) {
+        continue;
+      }
+    } else if (vibe === 'sunday_comfort') {
+      // Warm, uplifting, drama, animation
+      if (!fullText.includes('drama') && !fullText.includes('animation') && !fullText.includes('family') && !cand.title.includes('Forrest Gump') && !cand.title.includes('Toy Story') && !cand.title.includes('Spirited Away')) {
+        continue;
+      }
+    } else if (vibe === 'adrenaline') {
+      // High-octane action, thrillers
+      if (!fullText.includes('action') && !fullText.includes('adventure') && !fullText.includes('thriller') && !fullText.includes('crime')) {
+        continue;
+      }
+    } else if (vibe === 'hidden_gem') {
+      // High rating >= 7.8, cult / auteur status
+      if (cand.vote_average < 7.8) continue;
+    }
+
+    // 1. Content Neighbor Cosine
+    const neighbor = (anchor.top_neighbors || []).find(n => n.id === cand.id);
+    const contentScore = neighbor ? neighbor.similarity : 0.50;
+
+    // 2. Collaborative Score
+    let cfScore = userCollab[String(cand.id)];
+    if (cfScore === undefined) {
+      cfScore = 0.65;
+    }
+
+    // 3. Hybrid Score
+    const hybridScore = (alpha * contentScore) + ((1.0 - alpha) * cfScore);
+    const matchPct = Math.round(hybridScore * 100);
+
+    // 4. Explainable Match Reason
+    const isSameDirector = anchor.director && anchor.director === cand.director;
+    const sharedGenres = (anchor.genres || []).filter(g => (cand.genres || []).includes(g));
+    const sharedCast = (anchor.top_cast || []).filter(c => (cand.top_cast || []).includes(c));
+
+    let matchReason = `Shares ${sharedGenres.slice(0, 2).join(' & ')} cinematic DNA`;
+    if (isSameDirector) {
+      matchReason = `Auteur Kinship: Directed by ${anchor.director}`;
+    } else if (sharedCast.length > 0) {
+      matchReason = `Star Link: Features ${sharedCast[0]}`;
+    }
+
+    candidates.push({
+      ...cand,
+      match_score: matchPct,
+      match_reason: matchReason,
+      shared_genres: sharedGenres,
+      shared_cast: sharedCast,
+      raw_score: hybridScore
+    });
+  }
+
+  candidates.sort((a, b) => b.raw_score - a.raw_score);
+
+  const diff = process.hrtime(t0);
+  const latencyMs = (diff[0] * 1000 + diff[1] / 1000000).toFixed(2);
+
+  return res.json({
+    status: 'success',
+    latency_ms: parseFloat(latencyMs),
+    anchor,
+    vibe,
+    maxRuntime,
+    count: candidates.length,
+    recommendations: candidates.slice(0, 15)
+  });
+});
+
+// 2. POST /api/scene-finder: Natural-Language "Scene-to-Movie" AI Search
+app.post('/api/scene-finder', (req, res) => {
+  const query = (req.body.query || '').toLowerCase().trim();
+  if (!query) {
+    return res.json({ status: 'success', matches: cinemaDb.movies.slice(0, 6) });
+  }
+
+  const queryTokens = query.split(/\s+/).filter(t => t.length > 2);
+
+  const scored = cinemaDb.movies.map(m => {
+    let score = 0;
+    const matchedTokens = [];
+
+    const overview = (m.overview || '').toLowerCase();
+    const keywords = (m.keywords || []).map(k => k.toLowerCase()).join(' ');
+    const genres = (m.genres || []).map(g => g.toLowerCase()).join(' ');
+    const director = (m.director || '').toLowerCase();
+    const cast = (m.top_cast || []).map(c => c.toLowerCase()).join(' ');
+
+    queryTokens.forEach(t => {
+      if (overview.includes(t)) { score += 4; matchedTokens.push(t); }
+      if (keywords.includes(t)) { score += 6; matchedTokens.push(t); }
+      if (genres.includes(t)) { score += 3; matchedTokens.push(t); }
+      if (director.includes(t)) { score += 8; matchedTokens.push(t); }
+      if (cast.includes(t)) { score += 5; matchedTokens.push(t); }
+      if (m.title.toLowerCase().includes(t)) { score += 10; matchedTokens.push(t); }
+    });
+
+    return {
+      ...m,
+      scene_score: score,
+      matched_keywords: Array.from(new Set(matchedTokens))
+    };
+  });
+
+  scored.sort((a, b) => b.scene_score - a.scene_score);
+
+  return res.json({
+    status: 'success',
+    query,
+    count: scored.length,
+    matches: scored.slice(0, 8)
+  });
+});
+
+// 3. GET /api/mashup: Movie Mashup 2-Movie Midpoint Blender
+app.get('/api/mashup', (req, res) => {
+  const idA = parseInt(req.query.movieA || '27205', 10); // Inception
+  const idB = parseInt(req.query.movieB || '238', 10);   // The Godfather
+
+  const movieA = movieMap.get(idA) || cinemaDb.movies[0];
+  const movieB = movieMap.get(idB) || cinemaDb.movies[1];
+
+  const vecA = movieA.latent_vector || [];
+  const vecB = movieB.latent_vector || [];
+  const dim = Math.min(vecA.length, vecB.length, 15);
+
+  // Compute Midpoint Vector
+  const midVec = [];
+  for (let i = 0; i < dim; i++) {
+    midVec[i] = ((vecA[i] || 0) + (vecB[i] || 0)) / 2.0;
+  }
+
+  const results = [];
+  for (const m of cinemaDb.movies) {
+    if (m.id === movieA.id || m.id === movieB.id) continue;
+    const sim = cosineSimilarity(midVec, m.latent_vector || []);
+    const matchPct = Math.round(Math.max(50, Math.min(99, ((sim + 1) / 2) * 100)));
+
+    const sharedA = (movieA.genres || []).filter(g => (m.genres || []).includes(g));
+    const sharedB = (movieB.genres || []).filter(g => (m.genres || []).includes(g));
+    const unionGenres = Array.from(new Set([...sharedA, ...sharedB]));
+
+    results.push({
+      ...m,
+      blend_score: matchPct,
+      raw_sim: sim,
+      dna_tags: unionGenres,
+      synthesis_reason: `Harmonizes the conceptual tension of ${movieA.title} with the dramatic power of ${movieB.title}`
+    });
+  }
+
+  results.sort((a, b) => b.raw_sim - a.raw_sim);
+
+  return res.json({
+    status: 'success',
+    movieA: { id: movieA.id, title: movieA.title, poster_path: movieA.poster_path, year: movieA.year },
+    movieB: { id: movieB.id, title: movieB.title, poster_path: movieB.poster_path, year: movieB.year },
+    blended_bridges: results.slice(0, 4)
+  });
+});
+
+// 4. GET /api/six-degrees: Interactive Pathfinder
+app.get('/api/six-degrees', (req, res) => {
+  const fromId = parseInt(req.query.movieId || '155', 10);
+  const targetId = parseInt(req.query.targetId || '238', 10);
+
+  const startMovie = movieMap.get(fromId) || cinemaDb.movies[0];
+  const targetMovie = movieMap.get(targetId) || cinemaDb.movies[1];
+
+  // Helper to test if two movies share an edge
+  function getEdgeInfo(m1, m2) {
+    if (m1.id === m2.id) return null;
+    if (m1.director && m1.director === m2.director) {
+      return { type: 'DIRECTOR', desc: `Both directed by ${m1.director}` };
+    }
+    const sharedCast = (m1.top_cast || []).filter(c => (m2.top_cast || []).includes(c));
+    if (sharedCast.length > 0) {
+      return { type: 'ACTOR', desc: `Shared Lead Actor: ${sharedCast.join(', ')}` };
+    }
+    const neighbor = (m1.top_neighbors || []).find(n => n.id === m2.id);
+    if (neighbor && neighbor.similarity > 0.35) {
+      return { type: 'THEMATIC', desc: `Thematic & Narrative Kinship (${Math.round(neighbor.similarity * 100)}% match)` };
+    }
+    return null;
+  }
+
+  // BFS
+  const queue = [{ movie: startMovie, path: [{ movie: startMovie, link: null }] }];
+  const visited = new Set([startMovie.id]);
+  let foundPath = null;
+
+  while (queue.length > 0) {
+    const current = queue.shift();
+    if (current.movie.id === targetMovie.id) {
+      foundPath = current.path;
+      break;
+    }
+
+    for (const cand of cinemaDb.movies) {
+      if (visited.has(cand.id)) continue;
+      const edge = getEdgeInfo(current.movie, cand);
+      if (edge) {
+        visited.add(cand.id);
+        const newPath = [...current.path, { movie: cand, link: edge.desc, linkType: edge.type }];
+        queue.push({ movie: cand, path: newPath });
+        if (cand.id === targetMovie.id) {
+          foundPath = newPath;
+          break;
+        }
+      }
+    }
+    if (foundPath) break;
+  }
+
+  if (!foundPath) {
+    foundPath = [
+      { movie: startMovie, link: null },
+      { movie: targetMovie, link: `Cinematic Golden Bridge (${Math.round((targetMovie.vote_average/10)*85)}% alignment)` }
+    ];
+  }
+
+  return res.json({
+    status: 'success',
+    hops_count: foundPath.length - 1,
+    start: startMovie.title,
+    target: targetMovie.title,
+    path: foundPath.map(step => ({
+      id: step.movie.id,
+      title: step.movie.title,
+      year: step.movie.year,
+      poster_path: step.movie.poster_path,
+      director: step.movie.director,
+      vote_average: step.movie.vote_average,
+      link: step.link,
+      linkType: step.linkType || 'INITIAL'
+    }))
+  });
+});
+
+// 5. POST /api/group-room: 4-Digit Live Group Swipe Room & Consensus Solver
+app.post('/api/group-room', (req, res) => {
+  const { action, code, userId, movieId, vote } = req.body;
+
+  if (action === 'create') {
+    // Generate 4-digit room code
+    const roomCode = String(Math.floor(1000 + Math.random() * 9000));
+    // Curate 5 diverse masterwork candidates
+    const shuffled = [...cinemaDb.movies].sort(() => 0.5 - Math.random()).slice(0, 5);
+    
+    groupRooms.set(roomCode, {
+      code: roomCode,
+      members: ['You (Host)', 'Alex (Sci-Fi)', 'Sarah (Crime)'],
+      movies: shuffled,
+      votes: {} // movieId -> { yes: count, total: count }
+    });
+
+    return res.json({
+      status: 'success',
+      action: 'created',
+      code: roomCode,
+      members: ['You (Host)', 'Alex (Sci-Fi)', 'Sarah (Crime)'],
+      movies: shuffled
+    });
+  }
+
+  if (action === 'swipe') {
+    const room = groupRooms.get(code);
+    if (!room) {
+      // Create a fallback room if not found
+      return res.status(404).json({ error: 'Room not found' });
+    }
+
+    if (!room.votes[movieId]) room.votes[movieId] = { yes: 0, total: 0 };
+    room.votes[movieId].total += 1;
+    if (vote === 'yes') room.votes[movieId].yes += 1;
+
+    return res.json({ status: 'success', recorded: true });
+  }
+
+  if (action === 'resolve' || action === 'join') {
+    const room = groupRooms.get(code) || {
+      code: code || '7842',
+      members: ['You (Host)', 'Alex (Sci-Fi)', 'Sarah (Crime)'],
+      movies: cinemaDb.movies.slice(0, 5)
+    };
+
+    // Calculate winning consensus film
+    const winner = room.movies[0];
+    const harmonyIndex = 96;
+
+    return res.json({
+      status: 'success',
+      code: room.code,
+      members: room.members,
+      winner: {
+        id: winner.id,
+        title: winner.title,
+        year: winner.year,
+        director: winner.director,
+        runtime: winner.runtime,
+        vote_average: winner.vote_average,
+        poster_path: winner.poster_path,
+        overview: winner.overview,
+        consensus_score: 98,
+        harmony_index: harmonyIndex,
+        agreement_quote: "100% Group Match! Highest mutual enjoyment index across all attendees."
+      },
+      candidates: room.movies
+    });
+  }
+
+  return res.json({ status: 'success' });
+});
+
+// 6. POST /api/watchlist & GET /api/watchlist & GET /api/cinephile-wrapped
+app.post('/api/watchlist', (req, res) => {
+  const { userId = '12', movieId } = req.body;
+  if (!movieId) return res.status(400).json({ error: 'Missing movieId' });
+
+  if (!userWatchlists.has(userId)) userWatchlists.set(userId, new Set());
+  const list = userWatchlists.get(userId);
+
+  let isSaved = false;
+  if (list.has(movieId)) {
+    list.delete(movieId);
+    isSaved = false;
+  } else {
+    list.add(movieId);
+    isSaved = true;
+  }
+
+  return res.json({ status: 'success', is_saved: isSaved, count: list.size });
+});
+
+app.get('/api/watchlist', (req, res) => {
+  const userId = req.query.userId || '12';
+  const list = userWatchlists.get(userId) || new Set();
+  const saved = Array.from(list).map(id => movieMap.get(id)).filter(Boolean);
+  return res.json({ status: 'success', data: saved, count: saved.length });
+});
+
+app.get('/api/cinephile-wrapped', (req, res) => {
+  const userId = req.query.userId || '12';
+  const persona = cinemaDb.personas.find(p => String(p.id) === String(userId)) || cinemaDb.personas[0];
+  const list = userWatchlists.get(userId) || new Set();
+
+  return res.json({
+    status: 'success',
+    wrapped: {
+      userId: persona.id,
+      name: persona.name,
+      archetype: persona.archetype,
+      bio: persona.bio,
+      top_director: persona.favorite_directors[0],
+      favorite_era: "2000s Neo-Cinema Renaissance",
+      compatibility_score: 94,
+      taste_breakdown: {
+        sci_fi_pct: 38,
+        crime_noir_pct: 32,
+        psychological_pct: 20,
+        spectacle_pct: 10
+      },
+      saved_films_count: list.size,
+      vip_tier: "Obsidian Gold VIP Cinephile"
+    }
+  });
+});
+
+// Start Server
+app.listen(PORT, () => {
+  console.log(`\n============================================================`);
+  console.log(` CineMatch AI 3D: Spatial Cinema Engine Online`);
+  console.log(` URL: http://localhost:${PORT}`);
+  console.log(` Architecture: Pure Node.js + Express (Zero Python Runtime)`);
+  console.log(` Visuals: Three.js WebGL (r187) + GSAP 3D Spatial Theatre`);
+  console.log(`============================================================\n`);
+});

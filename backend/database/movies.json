@@ -1,0 +1,1220 @@
+[
+  {
+    "id": 19995,
+    "title": "Avatar",
+    "year": "2009",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy",
+      "Science Fiction"
+    ],
+    "keywords": [
+      "culture clash",
+      "future",
+      "space war",
+      "space colony",
+      "alien"
+    ],
+    "director": "James Cameron",
+    "cast": [
+      "Sam Worthington",
+      "Zoe Saldana",
+      "Sigourney Weaver"
+    ],
+    "overview": "In the 22nd century, a paraplegic Marine is dispatched to the moon Pandora on a unique mission, but becomes torn between following orders and protecting an alien civilization.",
+    "vote_average": 7.2,
+    "vote_count": 11800,
+    "popularity": 150.4,
+    "poster": "https://image.tmdb.org/t/p/w500/kyeqWdyUXW608qlYkRqosgbbJyK.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/vL5W4uz9zgfGmvArFMSDagp3XZW.jpg",
+    "dark_score": 0.2,
+    "obscurity_score": 0.27,
+    "tempo_score": 1.0,
+    "emotional_score": 0.3,
+    "latent_vector": [
+      0.17479,
+      -0.13012,
+      -0.09057,
+      0.04177,
+      0.25892,
+      -0.02716,
+      0.01131,
+      -0.06333,
+      -0.08046,
+      -0.16956,
+      0.19623,
+      -0.0524,
+      -0.09379,
+      0.24951,
+      0.02358
+    ]
+  },
+  {
+    "id": 155,
+    "title": "The Dark Knight",
+    "year": "2008",
+    "genres": [
+      "Drama",
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "keywords": [
+      "dc comics",
+      "crime fighter",
+      "superhero",
+      "joker",
+      "batman"
+    ],
+    "director": "Christopher Nolan",
+    "cast": [
+      "Christian Bale",
+      "Heath Ledger",
+      "Aaron Eckhart"
+    ],
+    "overview": "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets.",
+    "vote_average": 8.2,
+    "vote_count": 12002,
+    "popularity": 187.3,
+    "poster": "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/nMKdUUepR0i5zn0y1T4CsSB5chy.jpg",
+    "dark_score": 0.6,
+    "obscurity_score": 0.26,
+    "tempo_score": 0.8,
+    "emotional_score": 0.6,
+    "latent_vector": [
+      0.22526,
+      0.12539,
+      -0.09202,
+      -0.05958,
+      -0.145,
+      -0.22724,
+      -0.22065,
+      0.15185,
+      0.17601,
+      0.09847,
+      -0.10471,
+      -0.03735,
+      0.10461,
+      0.05069,
+      0.33606
+    ]
+  },
+  {
+    "id": 27205,
+    "title": "Inception",
+    "year": "2010",
+    "genres": [
+      "Action",
+      "Science Fiction",
+      "Adventure"
+    ],
+    "keywords": [
+      "loss of lover",
+      "dream",
+      "subconscious",
+      "heist"
+    ],
+    "director": "Christopher Nolan",
+    "cast": [
+      "Leonardo DiCaprio",
+      "Joseph Gordon-Levitt",
+      "Elliot Page"
+    ],
+    "overview": "Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old life as payment for a task considered to be impossible: inception.",
+    "vote_average": 8.1,
+    "vote_count": 13752,
+    "popularity": 167.5,
+    "poster": "https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg",
+    "dark_score": 0.2,
+    "obscurity_score": 0.15,
+    "tempo_score": 1.0,
+    "emotional_score": 0.3,
+    "latent_vector": [
+      -0.12651,
+      0.0399,
+      -0.03971,
+      0.00416,
+      -0.46458,
+      -0.0599,
+      -0.00819,
+      -0.19279,
+      -0.03146,
+      -0.10074,
+      -0.09513,
+      -0.39767,
+      0.13516,
+      0.22599,
+      0.0674
+    ]
+  },
+  {
+    "id": 157336,
+    "title": "Interstellar",
+    "year": "2014",
+    "genres": [
+      "Adventure",
+      "Drama",
+      "Science Fiction"
+    ],
+    "keywords": [
+      "saving the world",
+      "black hole",
+      "space travel",
+      "wormhole"
+    ],
+    "director": "Christopher Nolan",
+    "cast": [
+      "Matthew McConaughey",
+      "Anne Hathaway",
+      "Jessica Chastain"
+    ],
+    "overview": "Interstellar chronicles the adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage.",
+    "vote_average": 8.1,
+    "vote_count": 10867,
+    "popularity": 172.4,
+    "poster": "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/xJHokMbljvjADYdit5fK5VQsXEG.jpg",
+    "dark_score": 0.2,
+    "obscurity_score": 0.33,
+    "tempo_score": 0.45,
+    "emotional_score": 0.6,
+    "latent_vector": [
+      -0.25853,
+      0.08452,
+      0.15313,
+      -0.38084,
+      -0.28927,
+      0.26306,
+      -0.15784,
+      0.14743,
+      0.19579,
+      -0.27555,
+      0.17906,
+      0.09775,
+      -0.06771,
+      -0.09971,
+      -0.05679
+    ]
+  },
+  {
+    "id": 49026,
+    "title": "The Dark Knight Rises",
+    "year": "2012",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "keywords": [
+      "dc comics",
+      "crime fighter",
+      "superhero",
+      "bane"
+    ],
+    "director": "Christopher Nolan",
+    "cast": [
+      "Christian Bale",
+      "Tom Hardy",
+      "Anne Hathaway"
+    ],
+    "overview": "Following the death of District Attorney Harvey Dent, Batman assumes responsibility for Dent's crimes to protect the late attorney's reputation and is subsequently hunted by the Gotham City Police Department. Eight years later, Batman encounters the mysterious Selina Kyle and the villainous Bane.",
+    "vote_average": 7.6,
+    "vote_count": 9106,
+    "popularity": 112.2,
+    "poster": "https://image.tmdb.org/t/p/w500/hr0L2aueqlP2BYUblTTjmtn0hw4.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/3bgtU25sd6VzoU0V8ZsEcfum9wh.jpg",
+    "dark_score": 0.6,
+    "obscurity_score": 0.44,
+    "tempo_score": 0.8,
+    "emotional_score": 0.6,
+    "latent_vector": [
+      -0.05566,
+      0.06297,
+      -0.23315,
+      0.01226,
+      -0.20565,
+      0.02742,
+      0.13572,
+      0.1034,
+      -0.30039,
+      0.25138,
+      -0.03927,
+      0.16441,
+      -0.33937,
+      -0.00288,
+      -0.16833
+    ]
+  },
+  {
+    "id": 24428,
+    "title": "The Avengers",
+    "year": "2012",
+    "genres": [
+      "Science Fiction",
+      "Action",
+      "Adventure"
+    ],
+    "keywords": [
+      "marvel comic",
+      "superhero",
+      "alien invasion",
+      "avengers"
+    ],
+    "director": "Joss Whedon",
+    "cast": [
+      "Robert Downey Jr.",
+      "Chris Evans",
+      "Mark Ruffalo"
+    ],
+    "overview": "When an unexpected enemy emerges and threatens global safety and security, Nick Fury, director of the international peacekeeping agency known as S.H.I.E.L.D., finds himself in need of a team to pull the world back from the brink of disaster.",
+    "vote_average": 7.4,
+    "vote_count": 11776,
+    "popularity": 144.4,
+    "poster": "https://image.tmdb.org/t/p/w500/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/9BBTo63ANSmhC4e6r62OJFuK2GL.jpg",
+    "dark_score": 0.2,
+    "obscurity_score": 0.27,
+    "tempo_score": 1.0,
+    "emotional_score": 0.3,
+    "latent_vector": [
+      -0.0154,
+      0.02251,
+      -0.10762,
+      -0.00416,
+      -0.03293,
+      0.03322,
+      -0.178,
+      0.26101,
+      0.13074,
+      -0.22632,
+      0.0998,
+      -0.13556,
+      -0.22248,
+      0.08504,
+      0.17646
+    ]
+  },
+  {
+    "id": 99861,
+    "title": "Avengers: Age of Ultron",
+    "year": "2015",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "keywords": [
+      "marvel comic",
+      "superhero",
+      "artificial intelligence",
+      "ultron"
+    ],
+    "director": "Joss Whedon",
+    "cast": [
+      "Robert Downey Jr.",
+      "Chris Hemsworth",
+      "Mark Ruffalo"
+    ],
+    "overview": "When Tony Stark tries to jumpstart a dormant peacekeeping program, things go awry and Earth’s Mightiest Heroes are put to the ultimate test as the fate of the planet hangs in the balance. As the villainous Ultron emerges, it is up to The Avengers to stop him from enacting his terrible plans.",
+    "vote_average": 7.3,
+    "vote_count": 6734,
+    "popularity": 134.2,
+    "poster": "https://image.tmdb.org/t/p/w500/4ssDuvEDkS9urOHL21v41XvURIb.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/8NQW5R0J8uS5X9g5NlY51Z2M1gT.jpg",
+    "dark_score": 0.2,
+    "obscurity_score": 0.58,
+    "tempo_score": 1.0,
+    "emotional_score": 0.3,
+    "latent_vector": [
+      0.20043,
+      -0.09615,
+      -0.05959,
+      0.0917,
+      0.15289,
+      0.32071,
+      -0.05432,
+      -0.18745,
+      -0.07819,
+      0.03412,
+      -0.39157,
+      0.00956,
+      -0.16097,
+      0.16121,
+      0.35883
+    ]
+  },
+  {
+    "id": 680,
+    "title": "Pulp Fiction",
+    "year": "1994",
+    "genres": [
+      "Thriller",
+      "Crime"
+    ],
+    "keywords": [
+      "transgression",
+      "nonlinear timeline",
+      "gangster",
+      "hitman"
+    ],
+    "director": "Quentin Tarantino",
+    "cast": [
+      "John Travolta",
+      "Samuel L. Jackson",
+      "Uma Thurman"
+    ],
+    "overview": "A burger-loving hit man, his philosophical partner, a drug-addled gangster's moll and a washed-up boxer converge in this sprawling, comedic crime caper. Their adventures unfurl in three stories that ingeniously trip back and forth in time.",
+    "vote_average": 8.3,
+    "vote_count": 8428,
+    "popularity": 121.5,
+    "poster": "https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg",
+    "dark_score": 0.8,
+    "obscurity_score": 0.48,
+    "tempo_score": 0.4,
+    "emotional_score": 0.3,
+    "latent_vector": [
+      -0.09235,
+      0.32008,
+      -0.02948,
+      0.10774,
+      0.23682,
+      -0.15885,
+      -0.25487,
+      -0.0719,
+      -0.14908,
+      -0.32042,
+      -0.17304,
+      -0.18246,
+      -0.05385,
+      0.29952,
+      -0.43883
+    ]
+  },
+  {
+    "id": 68718,
+    "title": "Django Unchained",
+    "year": "2012",
+    "genres": [
+      "Drama",
+      "Western"
+    ],
+    "keywords": [
+      "bounty hunter",
+      "slavery",
+      "revenge",
+      "plantation"
+    ],
+    "director": "Quentin Tarantino",
+    "cast": [
+      "Jamie Foxx",
+      "Christoph Waltz",
+      "Leonardo DiCaprio"
+    ],
+    "overview": "With the help of a German bounty hunter, a freed slave sets out to rescue his wife from a brutal Mississippi plantation owner.",
+    "vote_average": 7.8,
+    "vote_count": 10099,
+    "popularity": 82.1,
+    "poster": "https://image.tmdb.org/t/p/w500/7oWY8vdWW7thTzWh3OKYRkWUlD5.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/2oZXmlsqVBH2ZnBVT5xwv6v0nO4.jpg",
+    "dark_score": 0.4,
+    "obscurity_score": 0.38,
+    "tempo_score": 0.25,
+    "emotional_score": 0.6,
+    "latent_vector": [
+      -0.10168,
+      0.5774,
+      0.30971,
+      -0.00806,
+      0.22344,
+      -0.18136,
+      -0.08045,
+      0.11726,
+      -0.07885,
+      0.42869,
+      -0.04402,
+      0.09001,
+      -0.10732,
+      0.00213,
+      0.19624
+    ]
+  },
+  {
+    "id": 550,
+    "title": "Fight Club",
+    "year": "1999",
+    "genres": [
+      "Drama"
+    ],
+    "keywords": [
+      "support group",
+      "dual identity",
+      "anarchism",
+      "underground fight"
+    ],
+    "director": "David Fincher",
+    "cast": [
+      "Edward Norton",
+      "Brad Pitt",
+      "Helena Bonham Carter"
+    ],
+    "overview": "A ticking-time-bomb insomniac and a slippery soap salesman channel primal male aggression into a shocking new form of therapy. Their concept catches on, with underground \"fight clubs\" forming in every town, until an eccentric gets in the way.",
+    "vote_average": 8.3,
+    "vote_count": 9413,
+    "popularity": 146.8,
+    "poster": "https://image.tmdb.org/t/p/w500/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/hZkgoQYus5vegHoetLkCJzb17zJ.jpg",
+    "dark_score": 0.4,
+    "obscurity_score": 0.42,
+    "tempo_score": 0.25,
+    "emotional_score": 0.6,
+    "latent_vector": [
+      -0.11863,
+      -0.13573,
+      0.03367,
+      -0.05585,
+      0.07296,
+      0.25244,
+      0.04432,
+      -0.35504,
+      -0.36628,
+      -0.05352,
+      -0.15603,
+      0.23088,
+      0.00781,
+      -0.14438,
+      0.08569
+    ]
+  },
+  {
+    "id": 603,
+    "title": "The Matrix",
+    "year": "1999",
+    "genres": [
+      "Action",
+      "Science Fiction"
+    ],
+    "keywords": [
+      "simulation",
+      "virtual reality",
+      "chosen one",
+      "cyberpunk"
+    ],
+    "director": "Lana Wachowski",
+    "cast": [
+      "Keanu Reeves",
+      "Laurence Fishburne",
+      "Carrie-Anne Moss"
+    ],
+    "overview": "Set in the 22nd century, The Matrix tells the story of a computer hacker who learns from mysterious rebels about the true nature of his reality and his role in the war against its controllers.",
+    "vote_average": 8.1,
+    "vote_count": 8907,
+    "popularity": 104.3,
+    "poster": "https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/7u3Xml98fJ22W18A6C00fOQp9v2.jpg",
+    "dark_score": 0.2,
+    "obscurity_score": 0.45,
+    "tempo_score": 0.8,
+    "emotional_score": 0.3,
+    "latent_vector": [
+      0.1686,
+      -0.1037,
+      -0.06925,
+      -0.2431,
+      0.09932,
+      0.3289,
+      0.18127,
+      0.25205,
+      -0.1738,
+      0.36432,
+      0.21476,
+      -0.54682,
+      -0.04088,
+      0.03141,
+      -0.17904
+    ]
+  },
+  {
+    "id": 597,
+    "title": "Titanic",
+    "year": "1997",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "keywords": [
+      "shipwreck",
+      "ocean liner",
+      "iceberg",
+      "tragic love"
+    ],
+    "director": "James Cameron",
+    "cast": [
+      "Leonardo DiCaprio",
+      "Kate Winslet",
+      "Billy Zane"
+    ],
+    "overview": "84 years later, a 101-year-old woman named Rose DeWitt Bukater tells the story to her granddaughter Lizzy Calvert, Brock Lovett, Lewis Bodine, Bobby Buell and Anatoly Mikailavich on the Keldysh about her life set in April 10th 1912, on a ship called Titanic.",
+    "vote_average": 7.5,
+    "vote_count": 7562,
+    "popularity": 100.0,
+    "poster": "https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/6VmF21ApmRoY7Z7Bu969ExO2Udn.jpg",
+    "dark_score": 0.2,
+    "obscurity_score": 0.53,
+    "tempo_score": 0.25,
+    "emotional_score": 0.9,
+    "latent_vector": [
+      -0.36269,
+      -0.37027,
+      0.03022,
+      -0.38345,
+      0.11467,
+      -0.06802,
+      -0.09618,
+      0.02555,
+      0.1619,
+      0.28828,
+      -0.11104,
+      0.28537,
+      0.15691,
+      0.42565,
+      -0.07699
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Forrest Gump",
+    "year": "1994",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "keywords": [
+      "vietnam war",
+      "running",
+      "optimism",
+      "alabama"
+    ],
+    "director": "Robert Zemeckis",
+    "cast": [
+      "Tom Hanks",
+      "Robin Wright",
+      "Gary Sinise"
+    ],
+    "overview": "A man with a low IQ has accomplished great things in his life and been present during significant historic events—in each case, far exceeding what anyone imagined he could do. Yet, despite all the things he has attained, his only true love eludes him.",
+    "vote_average": 8.2,
+    "vote_count": 7927,
+    "popularity": 138.1,
+    "poster": "https://image.tmdb.org/t/p/w500/arw2VCBveWOVZr6pxd9XTd1TdQa.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/7c9UVPPiTPltouxShY9fEbRJBPg.jpg",
+    "dark_score": 0.2,
+    "obscurity_score": 0.51,
+    "tempo_score": 0.45,
+    "emotional_score": 0.9,
+    "latent_vector": [
+      0.12397,
+      0.22171,
+      0.323,
+      -0.28474,
+      0.04542,
+      0.02401,
+      0.44951,
+      0.02026,
+      -0.21633,
+      -0.33605,
+      -0.06428,
+      0.05424,
+      0.35525,
+      0.02801,
+      0.01811
+    ]
+  },
+  {
+    "id": 278,
+    "title": "The Shawshank Redemption",
+    "year": "1994",
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "keywords": [
+      "prison escape",
+      "wrongful conviction",
+      "friendship",
+      "hope"
+    ],
+    "director": "Frank Darabont",
+    "cast": [
+      "Tim Robbins",
+      "Morgan Freeman",
+      "Bob Gunton"
+    ],
+    "overview": "Framed in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at the Shawshank prison, where he puts his accounting skills to work for an amoral warden.",
+    "vote_average": 8.5,
+    "vote_count": 8205,
+    "popularity": 111.8,
+    "poster": "https://image.tmdb.org/t/p/w500/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/kXfqcdQKsToO0OUXHcrrNCHDBzO.jpg",
+    "dark_score": 0.6,
+    "obscurity_score": 0.49,
+    "tempo_score": 0.25,
+    "emotional_score": 0.8,
+    "latent_vector": [
+      -0.0669,
+      0.07929,
+      0.05269,
+      0.0757,
+      -0.02,
+      0.01189,
+      -0.20281,
+      -0.63772,
+      0.07348,
+      0.22644,
+      0.40406,
+      -0.14928,
+      0.15757,
+      -0.17649,
+      -0.06154
+    ]
+  },
+  {
+    "id": 238,
+    "title": "The Godfather",
+    "year": "1972",
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "keywords": [
+      "italy",
+      "mafia",
+      "organized crime",
+      "godfather"
+    ],
+    "director": "Francis Ford Coppola",
+    "cast": [
+      "Marlon Brando",
+      "Al Pacino",
+      "James Caan"
+    ],
+    "overview": "Spanning the years 1945 to 1955, a chronicle of the fictional Italian-American Corleone crime family. When organized crime family patriarch, Vito Corleone barely survives an attempt on his life, his youngest son, Michael steps in to take care of the would-be killers.",
+    "vote_average": 8.4,
+    "vote_count": 5893,
+    "popularity": 143.6,
+    "poster": "https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/tmU7GeKVybMWF92GImsGZxwAhAp.jpg",
+    "dark_score": 0.6,
+    "obscurity_score": 0.64,
+    "tempo_score": 0.25,
+    "emotional_score": 0.6,
+    "latent_vector": [
+      -0.06623,
+      -0.26991,
+      0.48523,
+      0.52257,
+      -0.29876,
+      0.11674,
+      -0.10484,
+      0.20664,
+      -0.13224,
+      0.00647,
+      -0.10953,
+      -0.01697,
+      -0.05671,
+      0.02932,
+      -0.03864
+    ]
+  },
+  {
+    "id": 129,
+    "title": "Spirited Away",
+    "year": "2001",
+    "genres": [
+      "Animation",
+      "Family",
+      "Fantasy"
+    ],
+    "keywords": [
+      "magic",
+      "spirit world",
+      "witch",
+      "japanese animation"
+    ],
+    "director": "Hayao Miyazaki",
+    "cast": [
+      "Rumi Hiiragi",
+      "Miyu Irino",
+      "Mari Natsuki"
+    ],
+    "overview": "A young girl, Chihiro, becomes trapped in a strange new world of spirits. When her parents undergo a mysterious transformation, she must call upon the courage she never knew she had to free her family.",
+    "vote_average": 8.3,
+    "vote_count": 3840,
+    "popularity": 118.9,
+    "poster": "https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/mSDsSDwaP3E7dEfUPWy4J0djt4O.jpg",
+    "dark_score": 0.2,
+    "obscurity_score": 0.76,
+    "tempo_score": 0.6,
+    "emotional_score": 0.6,
+    "latent_vector": [
+      0.41173,
+      0.10828,
+      -0.03662,
+      0.16696,
+      0.00327,
+      0.36981,
+      -0.22124,
+      0.14545,
+      0.22211,
+      0.09938,
+      0.00104,
+      0.25163,
+      0.47514,
+      -0.03265,
+      -0.2193
+    ]
+  },
+  {
+    "id": 862,
+    "title": "Toy Story",
+    "year": "1995",
+    "genres": [
+      "Animation",
+      "Comedy",
+      "Family"
+    ],
+    "keywords": [
+      "toys",
+      "jealousy",
+      "friendship",
+      "rivalry"
+    ],
+    "director": "John Lasseter",
+    "cast": [
+      "Tom Hanks",
+      "Tim Allen",
+      "Don Rickles"
+    ],
+    "overview": "Led by Woody, Andy's toys live happily in his room until Andy's birthday brings Buzz Lightyear onto the scene. Afraid of losing his place in Andy's heart, Woody plots against Buzz. But when circumstances separate them from their owner, the duo reluctantly learn to put aside their differences.",
+    "vote_average": 7.7,
+    "vote_count": 5269,
+    "popularity": 73.6,
+    "poster": "https://image.tmdb.org/t/p/w500/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/lxD5ak7BOxVM9zb2TJ9qgjRKn4Y.jpg",
+    "dark_score": 0.2,
+    "obscurity_score": 0.67,
+    "tempo_score": 0.6,
+    "emotional_score": 0.8,
+    "latent_vector": [
+      -0.26676,
+      -0.03795,
+      -0.18726,
+      0.04325,
+      0.07025,
+      -0.10022,
+      0.2043,
+      0.07623,
+      0.19773,
+      0.06037,
+      -0.47022,
+      -0.29111,
+      0.24063,
+      -0.45874,
+      0.01313
+    ]
+  },
+  {
+    "id": 329,
+    "title": "Jurassic Park",
+    "year": "1993",
+    "genres": [
+      "Adventure",
+      "Science Fiction"
+    ],
+    "keywords": [
+      "dinosaurs",
+      "cloning",
+      "theme park",
+      "island"
+    ],
+    "director": "Steven Spielberg",
+    "cast": [
+      "Sam Neill",
+      "Laura Dern",
+      "Jeff Goldblum"
+    ],
+    "overview": "A wealthy entrepreneur secretly creates a theme park featuring living dinosaurs drawn from prehistoric DNA. Before opening day, he invites a team of experts and his two eager grandchildren to experience the park and help calm anxious investors. However, the park is anything but amusing as the security systems fail.",
+    "vote_average": 7.7,
+    "vote_count": 4856,
+    "popularity": 89.2,
+    "poster": "https://image.tmdb.org/t/p/w500/b1x09MkNVrqLmdRRSBuK15hM0Sg.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/7eSpH0nF7t3y2w3jS2eH3w2b4lq.jpg",
+    "dark_score": 0.2,
+    "obscurity_score": 0.7,
+    "tempo_score": 0.6,
+    "emotional_score": 0.3,
+    "latent_vector": [
+      0.37542,
+      -0.36456,
+      0.20873,
+      -0.27757,
+      0.04767,
+      -0.42938,
+      -0.23964,
+      -0.04178,
+      -0.11146,
+      -0.07584,
+      0.00863,
+      -0.08259,
+      -0.05802,
+      -0.23472,
+      0.11153
+    ]
+  },
+  {
+    "id": 98,
+    "title": "Gladiator",
+    "year": "2000",
+    "genres": [
+      "Action",
+      "Drama",
+      "Adventure"
+    ],
+    "keywords": [
+      "gladiator",
+      "roman empire",
+      "revenge",
+      "colosseum"
+    ],
+    "director": "Ridley Scott",
+    "cast": [
+      "Russell Crowe",
+      "Joaquin Phoenix",
+      "Connie Nielsen"
+    ],
+    "overview": "Titus Flavius, a former Roman General, sets out to exact vengeance against the corrupt emperor who murdered his family and sent him into slavery.",
+    "vote_average": 7.9,
+    "vote_count": 5439,
+    "popularity": 95.3,
+    "poster": "https://image.tmdb.org/t/p/w500/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/urDYMgTi9bFIBSYTC89S2i4blns.jpg",
+    "dark_score": 0.2,
+    "obscurity_score": 0.66,
+    "tempo_score": 1.0,
+    "emotional_score": 0.6,
+    "latent_vector": [
+      0.12374,
+      0.02134,
+      0.13155,
+      0.0178,
+      0.20103,
+      0.13055,
+      0.29609,
+      -0.16379,
+      0.56984,
+      -0.12415,
+      -0.03624,
+      0.01878,
+      -0.43055,
+      -0.0653,
+      -0.06108
+    ]
+  },
+  {
+    "id": 489,
+    "title": "Good Will Hunting",
+    "year": "1997",
+    "genres": [
+      "Drama"
+    ],
+    "keywords": [
+      "mathematics",
+      "genius",
+      "therapy",
+      "boston"
+    ],
+    "director": "Gus Van Sant",
+    "cast": [
+      "Matt Damon",
+      "Robin Williams",
+      "Ben Affleck"
+    ],
+    "overview": "Will Hunting has a genius-level IQ but chooses to work as a janitor at MIT. When he solves a difficult graduate-level math problem, his talents are discovered by Professor Gerald Lambeau, who decides to help the misguided youth reach his potential.",
+    "vote_average": 7.9,
+    "vote_count": 4320,
+    "popularity": 78.4,
+    "poster": "https://image.tmdb.org/t/p/w500/bABCBKYBK7A7GZ0t0Oafaw9eKOo.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/jcTqd6Nq8kSjZ0zLg2r3e6Qo9m8.jpg",
+    "dark_score": 0.2,
+    "obscurity_score": 0.73,
+    "tempo_score": 0.25,
+    "emotional_score": 0.6,
+    "latent_vector": [
+      0.20211,
+      -0.03879,
+      -0.19948,
+      -0.04003,
+      -0.10784,
+      -0.23931,
+      -0.0148,
+      0.06074,
+      -0.1266,
+      -0.0188,
+      -0.0756,
+      0.25374,
+      -0.10788,
+      -0.27329,
+      -0.42881
+    ]
+  },
+  {
+    "id": 77,
+    "title": "Memento",
+    "year": "2000",
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "keywords": [
+      "amnesia",
+      "short-term memory",
+      "tattoos",
+      "revenge"
+    ],
+    "director": "Christopher Nolan",
+    "cast": [
+      "Guy Pearce",
+      "Carrie-Anne Moss",
+      "Joe Pantoliano"
+    ],
+    "overview": "Leonard Shelby is tracking down the man who raped and murdered his wife. The difficulty, however, of locating his wife's killer is compounded by the fact that he suffers from a rare, untreatable form of short-term memory loss.",
+    "vote_average": 8.1,
+    "vote_count": 4028,
+    "popularity": 84.1,
+    "poster": "https://image.tmdb.org/t/p/w500/yuNs09hvpHVU1cBTCAk9zxsL2oW.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/7v4vL1f1d1Qy7Q1R3j3J3G1u6T1.jpg",
+    "dark_score": 0.8,
+    "obscurity_score": 0.75,
+    "tempo_score": 0.4,
+    "emotional_score": 0.3,
+    "latent_vector": [
+      -0.04458,
+      0.02458,
+      0.01562,
+      0.00866,
+      -0.19021,
+      -0.06049,
+      0.02057,
+      -0.15345,
+      0.19301,
+      0.09448,
+      -0.08759,
+      0.0563,
+      -0.18229,
+      -0.04345,
+      -0.17555
+    ]
+  },
+  {
+    "id": 1124,
+    "title": "The Prestige",
+    "year": "2006",
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Thriller"
+    ],
+    "keywords": [
+      "magician",
+      "rivalry",
+      "obsession",
+      "teleportation"
+    ],
+    "director": "Christopher Nolan",
+    "cast": [
+      "Hugh Jackman",
+      "Christian Bale",
+      "Michael Caine"
+    ],
+    "overview": "A mysterious story of two magicians whose intense desire to uncover each other's secrets drives them to deadly deceit and thrilling escalation with fatal results.",
+    "vote_average": 8.0,
+    "vote_count": 4391,
+    "popularity": 74.5,
+    "poster": "https://image.tmdb.org/t/p/w500/bdN3gEY0ya57xiWBsap9qG1907T.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/cRhLz2kF317R5u93K8J02u7L54y.jpg",
+    "dark_score": 0.8,
+    "obscurity_score": 0.73,
+    "tempo_score": 0.25,
+    "emotional_score": 0.6,
+    "latent_vector": [
+      -0.09776,
+      0.14938,
+      -0.24427,
+      -0.01329,
+      -0.11972,
+      0.09179,
+      0.00066,
+      0.06106,
+      -0.17231,
+      -0.1203,
+      0.26664,
+      0.18353,
+      -0.07569,
+      -0.21157,
+      0.33976
+    ]
+  },
+  {
+    "id": 807,
+    "title": "Se7en",
+    "year": "1995",
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "keywords": [
+      "serial killer",
+      "seven deadly sins",
+      "detective",
+      "investigation"
+    ],
+    "director": "David Fincher",
+    "cast": [
+      "Morgan Freeman",
+      "Brad Pitt",
+      "Kevin Spacey"
+    ],
+    "overview": "Two detectives, a rookie and a veteran, hunt a serial killer who uses the seven deadly sins as his motives.",
+    "vote_average": 8.1,
+    "vote_count": 5703,
+    "popularity": 79.6,
+    "poster": "https://image.tmdb.org/t/p/w500/6yoghtyTpznpBik8EngEmJskVUO.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/533wmsGQ4uD3n1f56s9sO6d2jK8.jpg",
+    "dark_score": 1.0,
+    "obscurity_score": 0.65,
+    "tempo_score": 0.4,
+    "emotional_score": 0.3,
+    "latent_vector": [
+      -0.27312,
+      -0.11031,
+      -0.32637,
+      0.17947,
+      0.35408,
+      0.03171,
+      -0.17383,
+      0.14447,
+      -0.03005,
+      -0.17549,
+      0.11027,
+      0.0101,
+      0.15387,
+      -0.09957,
+      0.07102
+    ]
+  },
+  {
+    "id": 120,
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "year": "2001",
+    "genres": [
+      "Adventure",
+      "Fantasy",
+      "Action"
+    ],
+    "keywords": [
+      "middle-earth",
+      "magic ring",
+      "hobbit",
+      "quest"
+    ],
+    "director": "Peter Jackson",
+    "cast": [
+      "Elijah Wood",
+      "Ian McKellen",
+      "Viggo Mortensen"
+    ],
+    "overview": "Young hobbit Frodo Baggins, after inheriting a mysterious ring from his uncle Bilbo, must leave his home in order to keep it from falling into the hands of its evil creator.",
+    "vote_average": 8.0,
+    "vote_count": 8770,
+    "popularity": 138.2,
+    "poster": "https://image.tmdb.org/t/p/w500/6oom5QYQ2yQTMJIbnvbkBL9cDK6.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/vRQnzOnJeSu5OJ1Xd082260f8qY.jpg",
+    "dark_score": 0.2,
+    "obscurity_score": 0.46,
+    "tempo_score": 1.0,
+    "emotional_score": 0.3,
+    "latent_vector": [
+      0.12777,
+      -0.00282,
+      -0.27745,
+      0.19158,
+      -0.20886,
+      -0.24928,
+      0.42257,
+      -0.07418,
+      0.10572,
+      0.03428,
+      0.14604,
+      0.15675,
+      0.14379,
+      0.32834,
+      0.09324
+    ]
+  },
+  {
+    "id": 122,
+    "title": "The Lord of the Rings: The Return of the King",
+    "year": "2003",
+    "genres": [
+      "Adventure",
+      "Fantasy",
+      "Action"
+    ],
+    "keywords": [
+      "middle-earth",
+      "ring of power",
+      "battle",
+      "mordor"
+    ],
+    "director": "Peter Jackson",
+    "cast": [
+      "Elijah Wood",
+      "Ian McKellen",
+      "Viggo Mortensen"
+    ],
+    "overview": "Aragorn is revealed as the heir to the ancient kings as he, Gandalf and the other members of the broken fellowship struggle to save Gondor from Sauron's forces. Meanwhile, Frodo and Sam bring the ring closer to the heart of Mordor.",
+    "vote_average": 8.2,
+    "vote_count": 7377,
+    "popularity": 123.7,
+    "poster": "https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/lXhgCODAbBXL5buk9yEmTPhFc9v.jpg",
+    "dark_score": 0.2,
+    "obscurity_score": 0.54,
+    "tempo_score": 1.0,
+    "emotional_score": 0.3,
+    "latent_vector": [
+      -0.187,
+      -0.17705,
+      0.24928,
+      0.28703,
+      0.20207,
+      -0.20105,
+      0.24136,
+      0.16803,
+      0.02119,
+      0.01004,
+      0.33174,
+      0.02912,
+      0.0668,
+      -0.07407,
+      0.01386
+    ]
+  }
+]
