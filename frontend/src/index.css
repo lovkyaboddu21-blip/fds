@@ -66,8 +66,12 @@
 }
 
 .card-glow-hover:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 40px -15px rgba(231, 90, 60, 0.2), 0 0 0 1px rgba(231, 90, 60, 0.25);
+  transform: translateY(-8px);
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(231, 90, 60, 0.2);
+}
+
+html.dark .card-glow-hover:hover {
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.7), 0 0 25px -5px rgba(231, 90, 60, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.15);
 }
 
 /* Diagonal Sheen Shimmer Effect */

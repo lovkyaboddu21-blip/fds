@@ -189,7 +189,7 @@ export default function CineVibeMatcher({
       </div>
 
       {/* Vibe Selection Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 mb-8">
         {VIBE_PROFILES.map((vibe) => {
           const isSelected = vibe.id === selectedVibeId;
           return (
@@ -200,22 +200,22 @@ export default function CineVibeMatcher({
                 audioSynthesizer.playSelectSound();
                 setSelectedVibeId(vibe.id);
               }}
-              className={`p-4 rounded-2xl text-left transition-all cursor-pointer border relative overflow-hidden group ${
+              className={`p-4 sm:p-5 rounded-2xl text-left transition-all duration-300 cursor-pointer border relative overflow-hidden group ${
                 isSelected
-                  ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-transparent shadow-lg scale-[1.02]'
-                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-xs'
+                  ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-transparent shadow-[0_8px_30px_rgba(0,209,178,0.25)] ring-2 ring-[#00D1B2] scale-[1.03]'
+                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md hover:-translate-y-1'
               }`}
             >
-              <div className="text-2xl mb-2">{vibe.emoji}</div>
-              <div className="font-black text-sm tracking-tight leading-snug">{vibe.name}</div>
-              <div className={`text-[10px] mt-1 line-clamp-2 leading-relaxed ${
-                isSelected ? 'text-slate-300 dark:text-slate-600' : 'text-slate-400 dark:text-slate-500'
+              <div className="text-3xl mb-2.5 transform group-hover:scale-115 transition-transform duration-300 ease-out">{vibe.emoji}</div>
+              <div className="font-black text-sm tracking-tight leading-snug font-display">{vibe.name}</div>
+              <div className={`text-[10px] mt-1.5 line-clamp-2 leading-relaxed ${
+                isSelected ? 'text-slate-300 dark:text-slate-600 font-medium' : 'text-slate-400 dark:text-slate-500'
               }`}>
                 {vibe.tagline}
               </div>
 
               {isSelected && (
-                <div className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#00D1B2]" />
+                <div className="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-[#00D1B2] shadow-[0_0_8px_#00D1B2] animate-pulse" />
               )}
             </button>
           );
