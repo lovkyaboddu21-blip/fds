@@ -176,7 +176,7 @@ export default function TasteDiveMovieDetailPage({
       {/* ========================================================================= */}
       {/* 2. REACTION AND ACTION BAR (Screenshot 1: Like/Meh/Dislike, Save, Similar)*/}
       {/* ========================================================================= */}
-      <div className="border-b border-slate-200/80 bg-white">
+      <div className="border-b border-slate-200/80 dark:border-white/10 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
           
           {/* Left: 3-Reaction pill card */}
@@ -195,21 +195,21 @@ export default function TasteDiveMovieDetailPage({
             <button
               type="button"
               onClick={() => onToggleWatchlist(movie)}
-              className={`px-4 py-2.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 border cursor-pointer ${
+              className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 border cursor-pointer ${
                 isSaved 
-                  ? 'bg-slate-900 text-white border-slate-900 shadow-sm' 
-                  : 'bg-[#F1F3F5] hover:bg-[#E9ECEF] text-slate-800 border-slate-200'
+                  ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-transparent shadow-sm' 
+                  : 'bg-slate-100/90 dark:bg-slate-900 hover:bg-slate-200/80 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-white/10'
               }`}
             >
-              <Bookmark className={`w-3.5 h-3.5 ${isSaved ? 'fill-white' : ''}`} />
+              <Bookmark className={`w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''}`} />
               <span>{isSaved ? 'Saved to list ✓' : 'Save to list'}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
+              <ChevronDown className="w-3.5 h-3.5 opacity-60" />
             </button>
 
             <button
               type="button"
               onClick={() => onOpenDetails(movie)}
-              className="px-4 py-2.5 rounded-lg bg-[#F1F3F5] hover:bg-[#E9ECEF] text-slate-800 border border-slate-200 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-900 hover:bg-slate-200/80 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
             >
               <span>Rate & Review</span>
               <span className="text-amber-400">★★★★★</span>
@@ -225,7 +225,7 @@ export default function TasteDiveMovieDetailPage({
                 const el = document.getElementById('movies-like-section');
                 el?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="bg-[#0084FF] hover:bg-[#0073E6] text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-lg flex items-center gap-2 shadow-sm transition cursor-pointer"
+              className="bg-gradient-to-r from-[#0084FF] to-indigo-600 hover:from-[#0073E6] hover:to-indigo-700 text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-xl flex items-center gap-2 shadow-[0_6px_20px_rgba(0,132,255,0.28)] transition-all hover:-translate-y-0.5 cursor-pointer"
             >
               <Link2 className="w-4 h-4" />
               <span>View similar movies</span>
@@ -238,21 +238,24 @@ export default function TasteDiveMovieDetailPage({
       {/* ========================================================================= */}
       {/* 3. DETAILS SPLIT ROW (Screenshots 1 & 2: Synopsis, IMDb, Trailer, Cast)   */}
       {/* ========================================================================= */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* Left Column (60%): Full Synopsis & Themes */}
           <div className="lg:col-span-7 space-y-5 text-left">
-            <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-sans">
+            <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+              Editorial Synopsis
+            </h3>
+            <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
               {movie.overview}
             </p>
 
             {/* Narrative themes */}
             {movie.themes && movie.themes.length > 0 && (
-              <div className="pt-2 flex flex-wrap items-center gap-1.5">
-                <span className="text-xs font-mono text-slate-400 font-semibold mr-1">Themes:</span>
+              <div className="pt-3 flex flex-wrap items-center gap-2">
+                <span className="text-xs font-mono text-slate-400 dark:text-slate-500 font-semibold mr-1">Themes:</span>
                 {movie.themes.map(theme => (
-                  <span key={theme} className="px-2.5 py-0.5 rounded-md bg-[#F1F3F5] text-slate-600 text-xs font-mono">
+                  <span key={theme} className="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-300 text-xs font-mono">
                     #{theme}
                   </span>
                 ))}
@@ -263,10 +266,12 @@ export default function TasteDiveMovieDetailPage({
           {/* Right Column (40%): IMDb, Trailer & Cast */}
           <div className="lg:col-span-5 space-y-6 text-left">
             
-            {/* IMDb Rating (Screenshot 1) */}
-            <div>
-              <div className="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider">IMDb</div>
-              <div className="text-2xl font-black text-slate-900 font-mono mt-0.5">
+            {/* IMDb Rating Card */}
+            <div className="inline-flex items-center gap-4 px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-white/10 shadow-2xs">
+              <div className="px-2.5 py-1 rounded-md bg-amber-400 text-slate-950 text-xs font-black tracking-wider font-mono">
+                IMDb
+              </div>
+              <div className="text-2xl font-black text-slate-900 dark:text-white font-mono">
                 {imdbScore}<span className="text-sm text-slate-400 font-normal">/10</span>
               </div>
             </div>

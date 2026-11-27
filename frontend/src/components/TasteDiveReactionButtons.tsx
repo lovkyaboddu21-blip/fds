@@ -136,15 +136,15 @@ export default function TasteDiveReactionButtons({
 
   // Compact card-bottom row format with tactile micro-interactions
   return (
-    <div className={`flex items-center justify-between w-full px-2 py-1 bg-slate-50/90 hover:bg-slate-100/90 transition-colors rounded-xl border border-slate-200/80 shadow-2xs ${className}`}>
+    <div className={`flex items-center justify-between w-full px-2 py-1 bg-slate-50/90 dark:bg-slate-900/70 hover:bg-slate-100/90 dark:hover:bg-slate-800/80 transition-colors rounded-xl border border-slate-200/80 dark:border-white/10 shadow-2xs ${className}`}>
       {/* Like */}
       <button
         type="button"
         onClick={(e) => handleToggle('like', e)}
         className={`p-1.5 rounded-lg transition-all cursor-pointer hover:scale-115 active:scale-90 ${
           reaction === 'like'
-            ? 'text-rose-600 bg-rose-50 shadow-2xs'
-            : 'text-slate-400 hover:text-rose-500 hover:bg-rose-50/60'
+            ? 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 shadow-2xs'
+            : 'text-slate-400 hover:text-rose-500 hover:bg-rose-50/60 dark:hover:bg-rose-950/30'
         }`}
         title="Like"
       >
@@ -157,8 +157,8 @@ export default function TasteDiveReactionButtons({
         onClick={(e) => handleToggle('meh', e)}
         className={`p-1.5 rounded-lg transition-all cursor-pointer hover:scale-115 active:scale-90 ${
           reaction === 'meh'
-            ? 'text-amber-700 bg-amber-50 shadow-2xs'
-            : 'text-slate-400 hover:text-amber-600 hover:bg-amber-50/60'
+            ? 'text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 shadow-2xs'
+            : 'text-slate-400 hover:text-amber-600 hover:bg-amber-50/60 dark:hover:bg-amber-950/30'
         }`}
         title="Meh"
       >
@@ -171,8 +171,8 @@ export default function TasteDiveReactionButtons({
         onClick={(e) => handleToggle('dislike', e)}
         className={`p-1.5 rounded-lg transition-all cursor-pointer hover:scale-115 active:scale-90 ${
           reaction === 'dislike'
-            ? 'text-red-700 bg-red-50 shadow-2xs'
-            : 'text-slate-400 hover:text-red-600 hover:bg-red-50/60'
+            ? 'text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-950/60 shadow-2xs'
+            : 'text-slate-400 hover:text-red-600 hover:bg-red-50/60 dark:hover:bg-red-950/30'
         }`}
         title="Dislike"
       >

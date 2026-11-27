@@ -49,34 +49,24 @@ export default function TasteDiveExperience({
       />
 
       {/* 2. All Movies Catalog Grid */}
-      <section id="catalog-section" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-left border-t border-slate-200/80 dark:border-slate-800 scroll-mt-16">
+      <section id="catalog-section" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-left border-t border-slate-200/70 dark:border-white/5 scroll-mt-16">
         
-        {/* Coral top tab */}
-        <div className="inline-block px-3 py-0.5 rounded-t-lg bg-[#E75A3C] text-white text-[10px] font-mono font-bold uppercase tracking-wider mb-1">
-          CATALOG
-        </div>
-
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight font-display">
-              All Movies
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-              Showing {filteredCatalog.length} curated films. Click any card to open its separate recommendation page.
-            </p>
-          </div>
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 mb-8">
+          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight font-display">
+            All Movies
+          </h2>
 
           {/* Interactive Language Quick Tabs + Genre Filter */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
             {/* Quick Language Pills */}
-            <div className="flex items-center gap-1 bg-[#F1F3F5] p-1 rounded-full border border-slate-200 text-xs">
+            <div className="flex items-center gap-1 bg-slate-100/90 dark:bg-slate-900/90 backdrop-blur-md p-1 rounded-full border border-slate-200/80 dark:border-white/10 text-xs shadow-inner overflow-x-auto max-w-full">
               <button
                 type="button"
                 onClick={() => setCatalogLanguage('All')}
-                className={`px-3 py-1 rounded-full font-medium transition cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full font-semibold transition-all cursor-pointer ${
                   catalogLanguage === 'All'
-                    ? 'bg-white text-slate-900 font-bold shadow-2xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-bold shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 All
@@ -86,10 +76,10 @@ export default function TasteDiveExperience({
                   key={l}
                   type="button"
                   onClick={() => setCatalogLanguage(l)}
-                  className={`px-2.5 py-1 rounded-full font-medium transition cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full font-semibold transition-all cursor-pointer ${
                     catalogLanguage === l
-                      ? 'bg-white text-slate-900 font-bold shadow-2xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-bold shadow-sm'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   {l}
@@ -101,7 +91,7 @@ export default function TasteDiveExperience({
             <select
               value={catalogGenre}
               onChange={(e) => setCatalogGenre(e.target.value)}
-              className="px-3.5 py-1.5 rounded-full bg-[#F1F3F5] text-slate-800 border border-slate-200 text-xs font-semibold focus:outline-none focus:border-[#E75A3C] cursor-pointer"
+              className="px-4 py-2 rounded-full bg-slate-100/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 text-xs font-bold focus:outline-none focus:border-[#00D1B2] cursor-pointer shadow-2xs transition-colors"
             >
               <option value="All">All Genres</option>
               {ALL_GENRES.map(g => (

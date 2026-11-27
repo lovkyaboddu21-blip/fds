@@ -35,6 +35,14 @@
     color: #0F172A;
   }
 
+  .font-brand {
+    font-family: 'Outfit', 'Urbanist', -apple-system, sans-serif;
+  }
+
+  .font-editorial {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, sans-serif;
+  }
+
   /* Dynamic Preset Overrides (Applied cleanly to headings without destructive * !important) */
   body.font-urbanist h1, body.font-urbanist h2, body.font-urbanist h3, body.font-urbanist h4, body.font-urbanist .font-display {
     font-family: 'Urbanist', sans-serif !important;
@@ -239,6 +247,39 @@ input[type=range]::-webkit-slider-thumb:hover {
 .animate-gradient-text {
   background-size: 200% 200%;
   animation: gradientShift 6s ease infinite;
+}
+
+@keyframes cinemaReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0px);
+  }
+}
+
+.animate-cinema-reveal {
+  animation: cinemaReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tealSweep {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.animate-teal-sweep {
+  transform-origin: left center;
+  animation: tealSweep 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
 }
 
 .card-lift-hover {

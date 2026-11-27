@@ -322,7 +322,7 @@ export default function Ballpit({
     const gl = canvas?.getContext('webgl2', {
       alpha: true,
       premultipliedAlpha: true,
-      antialias: false,
+      antialias: true,
       depth: true,
       stencil: false,
       powerPreference: 'high-performance'
@@ -929,7 +929,7 @@ export default function Ballpit({
       sizedDpr = s.dpr;
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+      view.ratio = Math.min(s.dpr || Math.max(window.devicePixelRatio || 1, 2), 3);
       canvas.width = Math.max(1, Math.round(view.width * view.ratio));
       canvas.height = Math.max(1, Math.round(view.height * view.ratio));
       const aspect = view.width / view.height;

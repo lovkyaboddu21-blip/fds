@@ -56,10 +56,10 @@ export default function TasteDiveNavbar({
           className="flex items-center gap-2 group cursor-pointer text-left shrink-0 transition-transform hover:scale-102"
         >
           <div className="flex flex-col">
-            <div className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white flex items-center font-display drop-shadow-xs">
-              <span>cine</span>
-              <span className="relative ml-0.5">
-                mind
+            <div className="text-xl sm:text-2xl font-extrabold uppercase tracking-[0.12em] text-slate-900 dark:text-white flex items-center font-brand drop-shadow-xs">
+              <span>CINE</span>
+              <span className="relative ml-1.5">
+                MIND
                 <span className="absolute -bottom-1 left-0 right-0 h-[3px] bg-[#00D1B2] rounded-full shadow-[0_0_12px_#00D1B2]" />
               </span>
             </div>
@@ -87,24 +87,8 @@ export default function TasteDiveNavbar({
           </div>
         </div>
 
-        {/* Right Actions: 3D Ballpit, Dark Mode, Typography, Watchlist */}
+        {/* Right Actions: Dark Mode, Typography, Watchlist */}
         <div className="flex items-center gap-2 shrink-0">
-          
-          {/* 3D Ballpit Interactive Canvas Re-Open */}
-          {onOpenIntro && (
-            <button
-              type="button"
-              onClick={() => {
-                audioSynthesizer.playSelectSound();
-                onOpenIntro();
-              }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-gradient-to-r from-orange-500/10 to-teal-500/10 hover:from-orange-500/20 hover:to-teal-500/20 border border-orange-200/80 dark:border-white/10 text-[#E75A3C] dark:text-[#00D1B2] shadow-2xs"
-              title="Open 3D Ballpit Intro"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">3D Ballpit</span>
-            </button>
-          )}
 
           {/* Dark / Light Mode Toggle */}
           {onToggleDarkMode && (

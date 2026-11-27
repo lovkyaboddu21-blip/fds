@@ -149,10 +149,9 @@ export default function App() {
   }, []);
 
   return (
-    <div className={`min-h-screen flex flex-col font-sans antialiased selection:bg-[#E75A3C]/20 selection:text-[#E75A3C] overflow-x-hidden w-full max-w-full transition-colors duration-200 ${
-      isDarkMode ? 'bg-slate-950 text-white' : 'bg-white text-slate-900'
-    }`}>
-      
+    <div className={`min-h-screen flex flex-col font-sans antialiased selection:bg-[#E75A3C]/20 selection:text-[#E75A3C] overflow-x-hidden w-full max-w-full transition-colors duration-200 ${isDarkMode ? 'bg-slate-950 text-white' : 'bg-white text-slate-900'
+      }`}>
+
       {/* Clean TasteDive Top Navigation Bar with signature teal accent */}
       <TasteDiveNavbar
         currentTab={currentTab === 'detail' ? 'similar' : currentTab}
@@ -189,19 +188,13 @@ export default function App() {
       {/* 3D WebGL Ballpit Interactive Landing Screen (Opens First on Landing) */}
       {showIntro && (
         <IntroSplashPortal
-          onEnter={(tab) => {
-            setShowIntro(false);
-            if (tab === 'vibes') {
-              setSelectedMovie(null);
-              setCurrentTab('vibes');
-            }
-          }}
+          onEnter={() => setShowIntro(false)}
         />
       )}
 
       {/* Main Experience View */}
       <main className="flex-1 relative z-10">
-        
+
         {/* ================================================================= */}
         {/* VIEW 1: HOME BROWSE (Popular Movies + Catalog + Curated Lists)    */}
         {/* ================================================================= */}
@@ -243,20 +236,20 @@ export default function App() {
         {/* ================================================================= */}
         {/* VIEW 4: SEPARATE MOVIE PAGE (Movie Card at top, Similar down below) */}
         {/* ================================================================= */}
-        {(currentTab === 'detail' || selectedMovie !== null) && 
-         currentTab !== 'watchlist' && 
-         currentTab !== 'recommender' && 
-         currentTab !== 'vibes' && 
-         selectedMovie && (
-          <TasteDiveMovieDetailPage
-            movie={selectedMovie}
-            onBack={handleBackToBrowse}
-            onSelectMovie={handleSelectMovie}
-            onOpenDetails={setDetailMovie}
-            watchlist={watchlist}
-            onToggleWatchlist={handleToggleWatchlist}
-          />
-        )}
+        {(currentTab === 'detail' || selectedMovie !== null) &&
+          currentTab !== 'watchlist' &&
+          currentTab !== 'recommender' &&
+          currentTab !== 'vibes' &&
+          selectedMovie && (
+            <TasteDiveMovieDetailPage
+              movie={selectedMovie}
+              onBack={handleBackToBrowse}
+              onSelectMovie={handleSelectMovie}
+              onOpenDetails={setDetailMovie}
+              watchlist={watchlist}
+              onToggleWatchlist={handleToggleWatchlist}
+            />
+          )}
 
         {/* ================================================================= */}
         {/* VIEW 5: WATCHLIST VAULT                                           */}
@@ -276,12 +269,12 @@ export default function App() {
       {/* Clean Modern TasteDive Footer */}
       <footer className="mt-auto border-t border-slate-200 dark:border-slate-800 bg-[#F8F9FA] dark:bg-slate-950 py-8 px-4 sm:px-6 lg:px-8 relative z-10 transition-colors">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-slate-600 dark:text-slate-400 font-sans">
-          
+
           <div className="flex items-center gap-2.5">
-            <div className="text-lg font-black tracking-tight text-slate-900 dark:text-white flex items-center">
-              <span>cine</span>
-              <span className="relative ml-0.5">
-                mind
+            <div className="text-lg font-extrabold uppercase tracking-[0.12em] text-slate-900 dark:text-white flex items-center font-brand">
+              <span>CINE</span>
+              <span className="relative ml-1.5">
+                MIND
                 <span className="absolute -bottom-0.5 left-0 right-0 h-[2.5px] bg-[#00D1B2] rounded-full" />
               </span>
             </div>
