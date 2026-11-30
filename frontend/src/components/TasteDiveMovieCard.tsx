@@ -3,6 +3,7 @@ import { Movie } from '../types';
 import TasteDiveReactionButtons from './TasteDiveReactionButtons';
 import MoviePoster from './MoviePoster';
 import { audioSynthesizer } from '../utils/audioSynthesizer';
+import { getMovieReactionCounts } from '../utils/reactionCounts';
 import { Bookmark, Star, ArrowRight, Sparkles } from 'lucide-react';
 
 export interface TasteDiveMovieCardProps {
@@ -47,8 +48,30 @@ export default function TasteDiveMovieCard({
     }
   };
 
+  const accent = movie.colorAccent || '#E75A3C';
+  const [isHovered, setIsHovered] = React.useState(false);
+
   return (
-    <div className={`flex flex-col text-left group w-full card-glow-hover rounded-2xl transition-all duration-300 ${className}`}>
+    <div
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      style={{
+        background: isHovered
+          ? `linear-gradient(155deg, ${accent}22 0%, rgba(255,255,255,0.98) 45%, ${accent}18 100%)`
+          : `linear-gradient(155deg, ${accent}12 0%, rgba(255,255,255,0.96) 52%, ${accent}0a 100%)`,
+        borderColor: isHovered ? `${accent}88` : `${accent}2e`,
+        boxShadow: isHovered
+          ? `0 22px 46px -14px ${accent}45, 0 8px 20px -8px rgba(15,23,42,0.12)`
+          : `0 6px 20px -10px ${accent}22, 0 2px 8px -4px rgba(15,23,42,0.05)`
+      }}
+      className={`relative overflow-hidden flex flex-col text-left group w-full p-2.5 rounded-3xl border hover:-translate-y-1.5 transition-all duration-300 ${className}`}
+    >
+      {/* Subtle Ambient Poster-Color Aura */}
+      <div
+        aria-hidden="true"
+        style={{ background: `radial-gradient(circle at 85% 10%, ${accent}28, transparent 62%)` }}
+        className="pointer-events-none absolute inset-0 opacity-70 group-hover:opacity-100 transition-opacity duration-300"
+      />
       
       {/* Poster Container with Sheen Reflection & Micro-Interactions */}
       <div 
@@ -106,16 +129,22 @@ export default function TasteDiveMovieCard({
 
       {/* TasteDive Reaction Buttons directly under poster */}
       <div className="mt-3">
-        <TasteDiveReactionButtons
-          itemId={movie.id}
-          initialLikes={movie.likesCount ?? 142}
-          initialMeh={movie.mehCount ?? 18}
-          initialDislike={movie.dislikeCount ?? 12}
-        />
+        {(() => {
+          const counts = getMovieReactionCounts(movie);
+          return (
+            <TasteDiveReactionButtons
+              key={movie.id}
+              itemId={movie.id}
+              initialLikes={counts.likes}
+              initialMeh={counts.meh}
+              initialDislike={counts.dislike}
+            />
+          );
+        })()}
       </div>
 
       {/* Meta Information with Luxury Typography */}
-      <div className="mt-2.5 space-y-1">
+      <div className="mt-2.5 px-1 space-y-1">
         {/* Category & Language Tag */}
         <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#E75A3C] font-mono">
           <span>MOVIES</span>
@@ -130,14 +159,14 @@ export default function TasteDiveMovieCard({
         {/* Movie Title */}
         <h4 
           onClick={handleCardClick}
-          className="text-base font-black text-slate-900 dark:text-white group-hover:text-[#E75A3C] transition-colors cursor-pointer line-clamp-1 leading-snug tracking-tight font-display"
+          className="text-base font-extrabold text-slate-900 dark:text-white group-hover:text-[#E75A3C] transition-colors cursor-pointer line-clamp-1 leading-snug tracking-tight font-brand"
           title={movie.title}
         >
           {movie.title}
         </h4>
 
         {/* Release year & Genres */}
-        <div className="text-xs text-slate-500 dark:text-slate-400 font-mono flex items-center gap-1.5 truncate">
+        <div className="text-xs text-slate-500 dark:text-slate-400 font-editorial flex items-center gap-1.5 truncate">
           <span className="font-semibold text-slate-700 dark:text-slate-300">{movie.year}</span>
           {movie.genres && movie.genres.length > 0 && (
             <>
@@ -148,7 +177,7 @@ export default function TasteDiveMovieCard({
         </div>
 
         {/* Overview Snippet */}
-        <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed font-sans pt-0.5">
+        <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed font-editorial pt-0.5">
           {movie.overview}
         </p>
       </div>

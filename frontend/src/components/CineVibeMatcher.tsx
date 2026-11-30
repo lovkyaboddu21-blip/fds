@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { 
   Sparkles, 
   Flame, 
@@ -13,7 +13,8 @@ import {
   Eye, 
   Check, 
   Filter,
-  Film
+  Film,
+  ArrowLeft
 } from 'lucide-react';
 import { Movie } from '../types';
 import { MOVIES } from '../catalog_store/catalog';
@@ -23,6 +24,7 @@ import { audioSynthesizer } from '../utils/audioSynthesizer';
 interface CineVibeMatcherProps {
   onSelectMovie: (movie: Movie) => void;
   onOpenDetails: (movie: Movie) => void;
+  onBack: () => void;
   watchlist: Movie[];
   onToggleWatchlist: (movie: Movie) => void;
 }
@@ -97,12 +99,18 @@ const VIBE_PROFILES: VibeProfile[] = [
 export default function CineVibeMatcher({
   onSelectMovie,
   onOpenDetails,
+  onBack,
   watchlist,
   onToggleWatchlist
 }: CineVibeMatcherProps) {
   const [selectedVibeId, setSelectedVibeId] = useState<string>('purefun');
   const [pacing, setPacing] = useState<'any' | 'fast' | 'slow'>('any');
   const [selectedLanguage, setSelectedLanguage] = useState<string>('all');
+  const [visibleCount, setVisibleCount] = useState<number>(24);
+
+  useEffect(() => {
+    setVisibleCount(24);
+  }, [selectedVibeId, pacing, selectedLanguage]);
 
   const activeVibe = VIBE_PROFILES.find(v => v.id === selectedVibeId) || VIBE_PROFILES[3];
 
@@ -176,6 +184,19 @@ export default function CineVibeMatcher({
       
       {/* Top Banner */}
       <div className="mb-8 border-b border-slate-200 dark:border-slate-800 pb-6">
+        <div className="mb-4">
+          <button
+            type="button"
+            onClick={() => {
+              audioSynthesizer.playHoverSound();
+              onBack();
+            }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-bold transition shadow-2xs cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to Catalog</span>
+          </button>
+        </div>
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-400 text-xs font-bold mb-3">
           <Sparkles className="w-3.5 h-3.5" />
           <span>AI CineVibe • Intuitive Mood Matching Engine</span>
@@ -318,8 +339,9 @@ export default function CineVibeMatcher({
           </button>
         </div>
       ) : (
+        <>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-5">
-          {matchingMovies.map(({ movie, matchPercent, reason }) => {
+          {matchingMovies.slice(0, visibleCount).map(({ movie, matchPercent, reason }) => {
             const isSaved = watchlist.some(w => w.id === movie.id);
 
             return (
@@ -403,6 +425,19 @@ export default function CineVibeMatcher({
             );
           })}
         </div>
+
+        {visibleCount < matchingMovies.length && (
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setVisibleCount(prev => prev + 24)}
+              className="px-7 py-3 rounded-full bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs font-extrabold tracking-wide shadow-md transition-all hover:scale-105 cursor-pointer"
+            >
+              Load More Matches ({Math.min(visibleCount, matchingMovies.length)} of {matchingMovies.length})
+            </button>
+          </div>
+        )}
+        </>
       )}
 
     </div>

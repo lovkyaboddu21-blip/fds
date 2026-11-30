@@ -3,6 +3,7 @@ import { X, Sparkles, Bookmark, Check, Calendar, Clock, Film, Star, Share2, Play
 import { Movie } from '../types';
 import MoviePoster from './MoviePoster';
 import { audioSynthesizer } from '../utils/audioSynthesizer';
+import { resolveTrailerYoutubeId } from '../utils/trailerLookup';
 
 interface MovieDetailModalProps {
   movie: Movie | null;
@@ -20,10 +21,19 @@ export default function MovieDetailModal({
   onFindSimilar
 }: MovieDetailModalProps) {
   const [isPlayingTrailer, setIsPlayingTrailer] = useState(false);
+  const [resolvedYoutubeId, setResolvedYoutubeId] = useState<string | null>(movie?.trailerYoutubeId || null);
 
-  // Reset trailer state when movie changes
+  // Reset trailer state & resolve TMDB trailer when movie changes
   useEffect(() => {
     setIsPlayingTrailer(false);
+    setResolvedYoutubeId(movie?.trailerYoutubeId || null);
+    if (movie && !movie.trailerYoutubeId) {
+      let active = true;
+      resolveTrailerYoutubeId(movie).then(id => {
+        if (active && id) setResolvedYoutubeId(id);
+      });
+      return () => { active = false; };
+    }
   }, [movie?.id]);
 
   // ESC to close
@@ -91,7 +101,7 @@ export default function MovieDetailModal({
           {/* Title and Quick Trailer Play on backdrop bottom */}
           <div className="absolute bottom-4 left-6 right-6 z-10 text-white flex items-end justify-between gap-4">
             <div>
-              <h2 className="text-2xl sm:text-4xl font-black tracking-tight drop-shadow-md">
+              <h2 className="text-2xl sm:text-4xl font-black tracking-tight drop-shadow-md !text-white">
                 {movie.title}
               </h2>
               <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-mono text-white/90 mt-1">
@@ -103,7 +113,7 @@ export default function MovieDetailModal({
               </div>
             </div>
 
-            {movie.trailerYoutubeId && !isPlayingTrailer && (
+            {resolvedYoutubeId && !isPlayingTrailer && (
               <button
                 type="button"
                 onClick={() => setIsPlayingTrailer(true)}
@@ -138,13 +148,13 @@ export default function MovieDetailModal({
               )}
             </div>
 
-            {isPlayingTrailer && movie.trailerYoutubeId ? (
+            {isPlayingTrailer && resolvedYoutubeId ? (
               <div className="rounded-2xl overflow-hidden bg-black border border-slate-200 dark:border-slate-800 shadow-xl">
                 <div className="flex items-center justify-between p-2.5 bg-slate-900 text-white text-xs">
                   <span className="font-bold font-mono truncate">{movie.title} — Official Trailer</span>
                   <div className="flex items-center gap-2">
                     <a
-                      href={movie.trailerUrl || `https://www.youtube.com/watch?v=${movie.trailerYoutubeId}`}
+                      href={movie.trailerUrl || `https://www.youtube.com/watch?v=${resolvedYoutubeId}`}
                       target="_blank"
                       rel="noreferrer"
                       className="text-[11px] font-bold text-red-400 hover:text-red-300 flex items-center gap-1"
@@ -165,7 +175,7 @@ export default function MovieDetailModal({
                 <div className="aspect-video w-full bg-black">
                   <iframe
                     className="w-full h-full"
-                    src={`https://www.youtube.com/embed/${movie.trailerYoutubeId}?autoplay=1&rel=0`}
+                    src={`https://www.youtube.com/embed/${resolvedYoutubeId}?autoplay=1&rel=0`}
                     title={`${movie.title} Trailer`}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
@@ -272,7 +282,7 @@ export default function MovieDetailModal({
                 <span>{isSaved ? 'Saved to list' : 'Save to list'}</span>
               </button>
 
-              {movie.trailerYoutubeId && !isPlayingTrailer && (
+              {resolvedYoutubeId && !isPlayingTrailer && (
                 <button
                   type="button"
                   onClick={() => setIsPlayingTrailer(true)}

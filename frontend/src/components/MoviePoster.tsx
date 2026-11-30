@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Film } from 'lucide-react';
 import { Movie } from '../types';
 
@@ -21,10 +21,22 @@ export default function MoviePoster({
   const [imageFailed, setImageFailed] = useState(false);
   const [useBackdrop, setUseBackdrop] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
 
   // Active image source: try poster first, then backdrop
   const activeSrc = !useBackdrop ? (movie.poster || movie.backdrop) : movie.backdrop;
   const fallback = imageFailed || showTitleFallbackAlways || !activeSrc;
+
+  useEffect(() => {
+    setImageFailed(false);
+    setUseBackdrop(false);
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setIsLoaded(true);
+    } else {
+      setIsLoaded(false);
+    }
+  }, [movie.id, movie.poster]);
 
   const handleImageError = () => {
     // If poster failed and backdrop is available, try backdrop before showing fallback
@@ -39,26 +51,25 @@ export default function MoviePoster({
     <div className={`relative aspect-poster w-full overflow-hidden rounded-[8px] bg-slate-900 text-slate-100 select-none shadow-sm ${className}`}>
       {!fallback && (
         <img
+          ref={imgRef}
+          key={activeSrc}
           src={activeSrc}
           alt={`Poster for ${movie.title}`}
           width={400}
           height={600}
           referrerPolicy="no-referrer"
-          crossOrigin="anonymous"
           loading={priority ? 'eager' : 'lazy'}
           decoding={priority ? 'sync' : 'async'}
           onLoad={() => setIsLoaded(true)}
           onError={handleImageError}
-          className={`h-full w-full object-cover transition-opacity duration-300 ${
-            isLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
+          className="relative z-10 h-full w-full object-cover"
         />
       )}
 
-      {/* Loading Skeleton Pulse before image loads */}
+      {/* Loading Skeleton Pulse behind image before it finishes decoding */}
       {!fallback && !isLoaded && (
-        <div className="absolute inset-0 bg-slate-800/80 animate-pulse flex items-center justify-center">
-          <Film className="w-8 h-8 text-slate-600 animate-spin" />
+        <div className="absolute inset-0 bg-slate-800/80 animate-pulse flex items-center justify-center pointer-events-none">
+          <Film className="w-8 h-8 text-slate-600" />
         </div>
       )}
 

@@ -32,9 +32,9 @@ export default function QuickSearchModal({
     }
   }, [isOpen]);
 
-  // Results
+  // Ranked catalog search results
   const results = useMemo(() => {
-    return searchMovies(query, 8);
+    return searchMovies(query, 10);
   }, [query]);
 
   // ESC key to close
@@ -123,18 +123,18 @@ export default function QuickSearchModal({
                   </div>
                 </div>
 
-                {/* Instant "Find Similar" trigger */}
+                {/* Instant "View Movie" trigger */}
                 <button
                   type="button"
                   onClick={() => {
                     audioSynthesizer.playSelectSound();
-                    onFindSimilar(m);
+                    onSelectMovie(m);
                     onClose();
                   }}
                   className="px-3.5 py-1.5 rounded-full bg-[#E75A3C] hover:bg-[#D44E32] text-white text-[11px] font-extrabold flex items-center gap-1.5 shrink-0 cursor-pointer shadow-xs transition-transform hover:scale-105"
                 >
-                  <Sparkles className="w-3 h-3" />
-                  <span>View Similar</span>
+                  <Film className="w-3 h-3" />
+                  <span>View Movie</span>
                 </button>
               </div>
             ))

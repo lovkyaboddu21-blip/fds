@@ -8,12 +8,13 @@ import MovieDetailModal from './components/MovieDetailModal';
 import QuickSearchModal from './components/QuickSearchModal';
 import CineVibeMatcher from './components/CineVibeMatcher';
 import IntroSplashPortal from './components/IntroSplashPortal';
+import CineMindLogo from './components/CineMindLogo';
 import Toast, { ToastState } from './components/Toast';
 import { Movie } from './types';
 import { MOVIES } from './catalog_store/catalog';
 import { audioSynthesizer } from './utils/audioSynthesizer';
 
-const STORAGE_KEY = 'cinemind_watchlist_v5';
+const STORAGE_KEY = 'cinemind_watchlist_v6';
 const DARK_MODE_KEY = 'cinemind_dark_mode_v1';
 
 export type AppTab = 'movies' | 'recommender' | 'vibes' | 'detail' | 'watchlist';
@@ -27,6 +28,8 @@ export default function App() {
 
   // Currently focused film (null on home browse, set when a movie is clicked)
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
+  const [movieHistory, setMovieHistory] = useState<Movie[]>([]);
+  const [originTab, setOriginTab] = useState<AppTab>('movies');
 
   // Detail Modal state
   const [detailMovie, setDetailMovie] = useState<Movie | null>(null);
@@ -44,13 +47,16 @@ export default function App() {
     }
   });
 
-  // Watchlist persisted in localStorage
+  // Watchlist persisted in localStorage (hydrated against latest catalog data)
   const [watchlist, setWatchlist] = useState<Movie[]>(() => {
     try {
+      localStorage.removeItem('cinemind_watchlist_v5');
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed)) {
+          return parsed.map((item: Movie) => MOVIES.find(m => m.id === item.id) || item);
+        }
       }
     } catch (e) {
       console.warn('Failed to parse watchlist from localStorage', e);
@@ -135,17 +141,51 @@ export default function App() {
   // Primary action: Select movie -> Open separate page with movie card at top & down below similar movies!
   const handleSelectMovie = useCallback((movie: Movie) => {
     audioSynthesizer.playSelectSound();
+    if (selectedMovie && selectedMovie.id !== movie.id && currentTab === 'detail') {
+      setMovieHistory(prev => [...prev, selectedMovie]);
+    } else if (currentTab !== 'detail') {
+      setOriginTab(currentTab);
+      setMovieHistory([]);
+    }
     setSelectedMovie(movie);
     setCurrentTab('detail');
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, []);
+  }, [selectedMovie, currentTab]);
 
-  // Return to browse all movies
+  // Step back to previous movie or the tab the user came from
+  const handleBack = useCallback(() => {
+    audioSynthesizer.playHoverSound();
+    if (movieHistory.length > 0) {
+      const prevMovie = movieHistory[movieHistory.length - 1];
+      setMovieHistory(prev => prev.slice(0, -1));
+      setSelectedMovie(prevMovie);
+      setCurrentTab('detail');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    setSelectedMovie(null);
+    setCurrentTab(originTab === 'detail' ? 'movies' : originTab);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [movieHistory, originTab]);
+
+  // Return to Home top
   const handleBackToBrowse = useCallback(() => {
     audioSynthesizer.playHoverSound();
+    setMovieHistory([]);
     setSelectedMovie(null);
     setCurrentTab('movies');
     window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
+  // Jump directly to Movies catalog grid
+  const handleGoMoviesCatalog = useCallback(() => {
+    audioSynthesizer.playHoverSound();
+    setMovieHistory([]);
+    setSelectedMovie(null);
+    setCurrentTab('movies');
+    setTimeout(() => {
+      document.getElementById('catalog-section')?.scrollIntoView({ behavior: 'smooth' });
+    }, 60);
   }, []);
 
   return (
@@ -216,6 +256,7 @@ export default function App() {
         {currentTab === 'recommender' && !selectedMovie && (
           <MovieRecommenderStudio
             onSelectMovie={handleSelectMovie}
+            onBack={handleBackToBrowse}
             watchlist={watchlist}
             onToggleWatchlist={handleToggleWatchlist}
           />
@@ -228,6 +269,7 @@ export default function App() {
           <CineVibeMatcher
             onSelectMovie={handleSelectMovie}
             onOpenDetails={setDetailMovie}
+            onBack={handleBackToBrowse}
             watchlist={watchlist}
             onToggleWatchlist={handleToggleWatchlist}
           />
@@ -243,7 +285,10 @@ export default function App() {
           selectedMovie && (
             <TasteDiveMovieDetailPage
               movie={selectedMovie}
-              onBack={handleBackToBrowse}
+              onBack={handleBack}
+              onGoHome={handleBackToBrowse}
+              onGoMovies={handleGoMoviesCatalog}
+              previousMovieTitle={movieHistory.length > 0 ? movieHistory[movieHistory.length - 1].title : undefined}
               onSelectMovie={handleSelectMovie}
               onOpenDetails={setDetailMovie}
               watchlist={watchlist}
@@ -268,9 +313,10 @@ export default function App() {
 
       {/* Clean Modern TasteDive Footer */}
       <footer className="mt-auto border-t border-slate-200 dark:border-slate-800 bg-[#F8F9FA] dark:bg-slate-950 py-8 px-4 sm:px-6 lg:px-8 relative z-10 transition-colors">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-slate-600 dark:text-slate-400 font-sans">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-center gap-6 text-xs text-slate-600 dark:text-slate-400 font-sans">
 
           <div className="flex items-center gap-2.5">
+            <CineMindLogo size={28} className="rounded-lg shadow-xs" />
             <div className="text-lg font-extrabold uppercase tracking-[0.12em] text-slate-900 dark:text-white flex items-center font-brand">
               <span>CINE</span>
               <span className="relative ml-1.5">
@@ -280,14 +326,6 @@ export default function App() {
             </div>
             <span className="text-slate-400 dark:text-slate-600">•</span>
             <span className="text-slate-600 dark:text-slate-400 font-medium">Smart Movie Discovery & Recommendation</span>
-          </div>
-
-          <div className="flex items-center gap-4 text-xs font-semibold text-slate-400">
-            <span>1,304 Curated Films</span>
-            <span>•</span>
-            <span>5 Language Sectors</span>
-            <span>•</span>
-            <span>Hybrid Neural Engine</span>
           </div>
 
         </div>
@@ -306,7 +344,7 @@ export default function App() {
       <QuickSearchModal
         isOpen={isQuickSearchOpen}
         onClose={() => setIsQuickSearchOpen(false)}
-        onSelectMovie={setDetailMovie}
+        onSelectMovie={handleSelectMovie}
         onFindSimilar={handleSelectMovie}
       />
 

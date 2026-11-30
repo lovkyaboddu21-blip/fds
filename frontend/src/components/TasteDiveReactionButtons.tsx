@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Heart, MinusCircle, Ban } from 'lucide-react';
 import { audioSynthesizer } from '../utils/audioSynthesizer';
 
@@ -13,6 +13,15 @@ interface TasteDiveReactionButtonsProps {
 
 export type ReactionType = 'like' | 'meh' | 'dislike' | null;
 
+function readStoredReaction(itemId: string): ReactionType {
+  try {
+    const stored = localStorage.getItem(`cinemind_reaction_${itemId}`);
+    return (stored as ReactionType) || null;
+  } catch {
+    return null;
+  }
+}
+
 export default function TasteDiveReactionButtons({
   itemId,
   initialLikes = 142,
@@ -21,19 +30,31 @@ export default function TasteDiveReactionButtons({
   showCounts = false,
   className = ''
 }: TasteDiveReactionButtonsProps) {
-  // Reaction state: 'like' | 'meh' | 'dislike' | null
-  const [reaction, setReaction] = useState<ReactionType>(() => {
-    try {
-      const stored = localStorage.getItem(`cinemind_reaction_${itemId}`);
-      return (stored as ReactionType) || null;
-    } catch {
-      return null;
-    }
-  });
+  const [reaction, setReaction] = useState<ReactionType>(() => readStoredReaction(itemId));
+  const [likes, setLikes] = useState(() => initialLikes + (readStoredReaction(itemId) === 'like' ? 1 : 0));
+  const [meh, setMeh] = useState(() => initialMeh + (readStoredReaction(itemId) === 'meh' ? 1 : 0));
+  const [dislike, setDislike] = useState(() => initialDislike + (readStoredReaction(itemId) === 'dislike' ? 1 : 0));
 
-  const [likes, setLikes] = useState(initialLikes);
-  const [meh, setMeh] = useState(initialMeh);
-  const [dislike, setDislike] = useState(initialDislike);
+  useEffect(() => {
+    const syncFromStorage = () => {
+      const stored = readStoredReaction(itemId);
+      setReaction(stored);
+      setLikes(initialLikes + (stored === 'like' ? 1 : 0));
+      setMeh(initialMeh + (stored === 'meh' ? 1 : 0));
+      setDislike(initialDislike + (stored === 'dislike' ? 1 : 0));
+    };
+
+    syncFromStorage();
+
+    const onExternalUpdate = (e: Event) => {
+      const detail = (e as CustomEvent<{ itemId?: string }>).detail;
+      if (!detail || detail.itemId === itemId) {
+        syncFromStorage();
+      }
+    };
+    window.addEventListener('cinemind-reaction-updated', onExternalUpdate);
+    return () => window.removeEventListener('cinemind-reaction-updated', onExternalUpdate);
+  }, [itemId, initialLikes, initialMeh, initialDislike]);
 
   const handleToggle = (type: 'like' | 'meh' | 'dislike', e: React.MouseEvent) => {
     e.stopPropagation();
@@ -68,6 +89,7 @@ export default function TasteDiveReactionButtons({
         setDislike(prev => prev + 1);
       }
     }
+    window.dispatchEvent(new CustomEvent('cinemind-reaction-updated', { detail: { itemId } }));
   };
 
   const formatCount = (num: number) => {

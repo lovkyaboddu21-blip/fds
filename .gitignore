@@ -33,3 +33,8 @@ yarn-error.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Large Kaggle Datasets (>100 MB GitHub limit)
+data/TMDB_movie_dataset_v11.csv
+data/credits.csv
+data/genome_scores.csv

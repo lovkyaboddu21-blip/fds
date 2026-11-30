@@ -27,8 +27,8 @@ def train():
 
     data_dir = os.path.abspath(os.path.join(PROJECT_ROOT, "..", "..", "data")) if not os.path.exists(os.path.join(PROJECT_ROOT, "data")) else os.path.join(PROJECT_ROOT, "data")
     models_dir = os.path.join(PROJECT_ROOT, "models")
-    movies_csv = os.path.join(data_dir, "tmdb_5000_movies.csv")
-    credits_csv = os.path.join(data_dir, "tmdb_5000_credits.csv")
+    movies_csv = os.path.join(data_dir, "TMDB_movie_dataset_v11.csv")
+    credits_csv = os.path.join(data_dir, "credits.csv")
     ratings_csv = os.path.join(data_dir, "ratings.csv")
 
     # 1. Dataset Verification

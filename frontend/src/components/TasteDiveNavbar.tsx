@@ -12,6 +12,7 @@ import {
   Compass 
 } from 'lucide-react';
 import { audioSynthesizer } from '../utils/audioSynthesizer';
+import CineMindLogo from './CineMindLogo';
 
 interface TasteDiveNavbarProps {
   currentTab: string;
@@ -46,15 +47,16 @@ export default function TasteDiveNavbar({
       {/* Top Banner Row: Logo, Search Bar, Quick Controls */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         
-        {/* Brand Wordmark: "cine mind" with signature teal bar */}
+        {/* Brand Logo + Wordmark: "CINE MIND" */}
         <button
           type="button"
           onClick={() => {
             audioSynthesizer.playHoverSound();
             onSelectTab('movies');
           }}
-          className="flex items-center gap-2 group cursor-pointer text-left shrink-0 transition-transform hover:scale-102"
+          className="flex items-center gap-2.5 group cursor-pointer text-left shrink-0 transition-transform hover:scale-102"
         >
+          <CineMindLogo size={34} className="shadow-md rounded-[10px] transition-transform duration-300 group-hover:rotate-3" />
           <div className="flex flex-col">
             <div className="text-xl sm:text-2xl font-extrabold uppercase tracking-[0.12em] text-slate-900 dark:text-white flex items-center font-brand drop-shadow-xs">
               <span>CINE</span>
@@ -104,62 +106,6 @@ export default function TasteDiveNavbar({
               {isDarkMode ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5 text-slate-600" />}
             </button>
           )}
-
-          {/* Typography Selector Dropdown */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => {
-                audioSynthesizer.playHoverSound();
-                setIsFontMenuOpen(!isFontMenuOpen);
-              }}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 shadow-2xs"
-              title="Change UI Font"
-            >
-              <Type className="w-3.5 h-3.5 text-[#E75A3C]" />
-              <span className="hidden lg:inline text-xs font-semibold">
-                {currentFont === 'urbanist' ? 'Urbanist' : currentFont === 'outfit' ? 'Outfit' : currentFont === 'jakarta' ? 'Jakarta' : 'Inter'}
-              </span>
-            </button>
-
-            {isFontMenuOpen && (
-              <div 
-                className="absolute right-0 mt-2 w-60 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
-                onClick={e => e.stopPropagation()}
-              >
-                <div className="px-2.5 py-1 text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 tracking-wider">
-                  Cinema Typography
-                </div>
-                {[
-                  { id: 'urbanist', name: 'Urbanist', desc: 'Blockbuster Cinema Display (Best)' },
-                  { id: 'outfit', name: 'Outfit', desc: 'Modern Rounded Geometric' },
-                  { id: 'jakarta', name: 'Plus Jakarta Sans', desc: 'Clean Luxury Editorial' },
-                  { id: 'inter', name: 'Inter', desc: 'High-Precision Minimalist' }
-                ].map(item => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      audioSynthesizer.playSelectSound();
-                      onChangeFont?.(item.id as any);
-                      setIsFontMenuOpen(false);
-                    }}
-                    className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-left text-xs transition cursor-pointer ${
-                      currentFont === item.id 
-                        ? 'bg-orange-50 dark:bg-orange-950/40 text-[#E75A3C] font-bold' 
-                        : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium'
-                    }`}
-                  >
-                    <div>
-                      <div className="font-semibold">{item.name}</div>
-                      <div className="text-[10px] text-slate-400 font-normal">{item.desc}</div>
-                    </div>
-                    {currentFont === item.id && <Check className="w-3.5 h-3.5 text-[#E75A3C] shrink-0" />}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
 
           {/* Watchlist Counter Button */}
           <button
@@ -255,22 +201,7 @@ export default function TasteDiveNavbar({
               </button>
             )}
 
-            {/* 5. Curated Lists Tab */}
-            <button
-              type="button"
-              onClick={() => {
-                onSelectTab('movies');
-                setTimeout(() => {
-                  const el = document.getElementById('tastedive-lists-section');
-                  el?.scrollIntoView({ behavior: 'smooth' });
-                }, 50);
-              }}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800 font-semibold transition-all cursor-pointer"
-            >
-              <span>Curated Lists</span>
-            </button>
-
-            {/* 6. Watchlist / Vault Tab */}
+            {/* 5. Watchlist / Vault Tab */}
             <button
               type="button"
               onClick={() => onSelectTab('watchlist')}

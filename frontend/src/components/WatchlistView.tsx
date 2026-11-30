@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Bookmark, Sparkles, Film, ArrowRight, Star, Heart, Layers, Globe } from 'lucide-react';
+import { Bookmark, Sparkles, Film, ArrowRight, ArrowLeft, Star, Heart, Layers, Globe, Trash2 } from 'lucide-react';
 import { Movie } from '../types';
 import TasteDiveMovieCard from './TasteDiveMovieCard';
 import { audioSynthesizer } from '../utils/audioSynthesizer';
@@ -43,8 +43,18 @@ export default function WatchlistView({
     <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-left min-h-[75vh] bg-white text-slate-900">
       
       {/* Header & Taste Profile Overview */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 border-b border-slate-200 pb-7">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 border-b border-slate-200 dark:border-slate-800 pb-7">
         <div>
+          <div className="mb-4">
+            <button
+              type="button"
+              onClick={onGoToDiscover}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-bold transition shadow-2xs cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to Catalog</span>
+            </button>
+          </div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#E75A3C] text-[10px] font-mono font-bold uppercase tracking-wider mb-2">
             <Bookmark className="w-3.5 h-3.5 fill-[#E75A3C]" />
             <span>Personal Watchlist & Taste Vault</span>
@@ -144,14 +154,26 @@ export default function WatchlistView({
           {/* Large, Prominent Grid of Saved Movies */}
           <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6 sm:gap-7">
             {filteredList.map((movie) => (
-              <TasteDiveMovieCard
-                key={movie.id}
-                movie={movie}
-                onSelectMovie={onSelectMovie}
-                onFindSimilar={onFindSimilar}
-                isSaved={true}
-                onToggleWatchlist={onToggleWatchlist}
-              />
+              <div key={movie.id} className="flex flex-col gap-2">
+                <TasteDiveMovieCard
+                  movie={movie}
+                  onSelectMovie={onSelectMovie}
+                  onFindSimilar={onFindSimilar}
+                  isSaved={true}
+                  onToggleWatchlist={onToggleWatchlist}
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    audioSynthesizer.playHoverSound();
+                    onToggleWatchlist(movie);
+                  }}
+                  className="w-full py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white dark:bg-rose-950/40 dark:hover:bg-rose-600 dark:text-rose-300 dark:hover:text-white border border-rose-200/80 dark:border-rose-800/60 text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>Remove</span>
+                </button>
+              </div>
             ))}
           </div>
 

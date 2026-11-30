@@ -59,9 +59,15 @@ def extract_director(crew_data):
     return ""
 
 def extract_names(json_data):
-    """Extract all 'name' attributes from list of dictionaries."""
+    """Extract all 'name' attributes from JSON list or split comma-separated string."""
+    if not json_data:
+        return []
     if isinstance(json_data, str):
-        json_data = safe_parse_json(json_data)
+        stripped = json_data.strip()
+        if stripped.startswith("["):
+            json_data = safe_parse_json(stripped)
+        else:
+            return [part.strip() for part in stripped.split(",") if part.strip()]
     if not isinstance(json_data, list):
         return []
     

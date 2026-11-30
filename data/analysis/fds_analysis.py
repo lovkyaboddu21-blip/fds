@@ -31,11 +31,11 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(PROJECT_ROOT, "data")
+DATA_DIR = os.path.dirname(PROJECT_ROOT)
 CHARTS_DIR = os.path.join(DATA_DIR, "charts")
 os.makedirs(CHARTS_DIR, exist_ok=True)
 
-CSV_MOVIES = os.path.join(DATA_DIR, "fds_movies_2014_2024_cleaned.csv")
+CSV_MOVIES = os.path.join(DATA_DIR, "TMDB_movie_dataset_v11.csv")
 CSV_RATINGS = os.path.join(DATA_DIR, "ratings.csv")
 
 def compute_stats(values):
@@ -76,28 +76,39 @@ def run_fds_analysis():
     # 1. Load Data
     print(f"\n[1/5] Ingesting CSV datasets from {DATA_DIR}...")
     movies = []
-    with open(CSV_MOVIES, mode="r", encoding="utf-8") as f:
+    with open(CSV_MOVIES, mode="r", encoding="utf-8", errors="ignore") as f:
         reader = csv.DictReader(f)
         for row in reader:
+            raw_id = row.get("movie_id") or row.get("id")
+            if not raw_id or not raw_id.isdigit():
+                continue
+            rel_date = (row.get("release_date") or "").strip()
+            raw_year = row.get("release_year") or (rel_date[:4] if len(rel_date) >= 4 and rel_date[:4].isdigit() else "0")
+            budget = float(row.get("budget_usd") or row.get("budget") or 0)
+            revenue = float(row.get("revenue_usd") or row.get("revenue") or 0)
+            roi = float(row["roi_percentage"]) if row.get("roi_percentage") else ((revenue - budget) / budget * 100.0 if budget > 0 else 0.0)
+            vote_avg = float(row.get("vote_average") or 0)
+            vote_cnt = int(float(row.get("vote_count") or 0))
+            weighted = float(row["weighted_rating"]) if row.get("weighted_rating") else vote_avg
             movies.append({
-                "movie_id": int(row["movie_id"]),
-                "title": row["title"],
-                "year": int(row["release_year"]),
-                "date": row["release_date"],
-                "genres": [g.strip() for g in row["genres"].split(",") if g.strip()],
-                "director": row["director"],
-                "lead_cast": row["lead_cast"],
-                "language": row["language"],
-                "budget_usd": float(row["budget_usd"]),
-                "revenue_usd": float(row["revenue_usd"]),
-                "roi_percentage": float(row["roi_percentage"]),
-                "runtime_minutes": float(row["runtime_minutes"]),
-                "vote_average": float(row["vote_average"]),
-                "vote_count": int(row["vote_count"]),
-                "popularity": float(row["popularity"]),
-                "weighted_rating": float(row["weighted_rating"]),
-                "overview": row["overview"],
-                "keywords": row["keywords"]
+                "movie_id": int(raw_id),
+                "title": (row.get("title") or "").strip(),
+                "year": int(raw_year),
+                "date": rel_date,
+                "genres": [g.strip() for g in (row.get("genres") or "").split(",") if g.strip()],
+                "director": row.get("director") or "",
+                "lead_cast": row.get("lead_cast") or "",
+                "language": row.get("language") or row.get("original_language") or "en",
+                "budget_usd": budget,
+                "revenue_usd": revenue,
+                "roi_percentage": roi,
+                "runtime_minutes": float(row.get("runtime_minutes") or row.get("runtime") or 0),
+                "vote_average": vote_avg,
+                "vote_count": vote_cnt,
+                "popularity": float(row.get("popularity") or 0),
+                "weighted_rating": weighted,
+                "overview": row.get("overview") or "",
+                "keywords": row.get("keywords") or ""
             })
 
     ratings = []

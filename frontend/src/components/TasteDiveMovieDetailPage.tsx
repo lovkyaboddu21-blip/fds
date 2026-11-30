@@ -3,13 +3,18 @@ import { Movie } from '../types';
 import TasteDiveReactionButtons from './TasteDiveReactionButtons';
 import TasteDiveSimilarSection from './TasteDiveSimilarSection';
 import TasteDiveCrossCategoryMusic from './TasteDiveCrossCategoryMusic';
-import TasteDiveRecentLists from './TasteDiveRecentLists';
-import { Link2, Bookmark, ChevronDown, Play, X, Star } from 'lucide-react';
+import { Link2, Bookmark, ChevronDown, Play, X, Star, Heart, ArrowLeft } from 'lucide-react';
+import MoviePoster from './MoviePoster';
 import { audioSynthesizer } from '../utils/audioSynthesizer';
+import { resolveTrailerYoutubeId } from '../utils/trailerLookup';
+import { getMovieReactionCounts } from '../utils/reactionCounts';
 
 interface TasteDiveMovieDetailPageProps {
   movie: Movie;
   onBack: () => void;
+  onGoHome?: () => void;
+  onGoMovies?: () => void;
+  previousMovieTitle?: string;
   onSelectMovie: (movie: Movie) => void;
   onOpenDetails: (movie: Movie) => void;
   watchlist: Movie[];
@@ -58,6 +63,9 @@ const CAST_MAPPINGS: Record<string, { name: string; avatar: string }[]> = {
 export default function TasteDiveMovieDetailPage({
   movie,
   onBack,
+  onGoHome,
+  onGoMovies,
+  previousMovieTitle,
   onSelectMovie,
   onOpenDetails,
   watchlist,
@@ -65,18 +73,63 @@ export default function TasteDiveMovieDetailPage({
 }: TasteDiveMovieDetailPageProps) {
   const [isTrailerOpen, setIsTrailerOpen] = useState(false);
   const [isInlineTrailerPlaying, setIsInlineTrailerPlaying] = useState(false);
+  const [resolvedYoutubeId, setResolvedYoutubeId] = useState<string | null>(movie.trailerYoutubeId || null);
+  const [isLiked, setIsLiked] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(`cinemind_reaction_${movie.id}`) === 'like';
+    } catch {
+      return false;
+    }
+  });
 
-  // Always start at top of page when viewing a movie
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    const syncLike = () => {
+      try {
+        setIsLiked(localStorage.getItem(`cinemind_reaction_${movie.id}`) === 'like');
+      } catch {
+        setIsLiked(false);
+      }
+    };
+    syncLike();
+    window.addEventListener('cinemind-reaction-updated', syncLike);
+    return () => window.removeEventListener('cinemind-reaction-updated', syncLike);
   }, [movie.id]);
 
+  const handleToggleHeroLike = () => {
+    audioSynthesizer.playHoverSound();
+    const nextLiked = !isLiked;
+    try {
+      if (nextLiked) {
+        localStorage.setItem(`cinemind_reaction_${movie.id}`, 'like');
+      } else if (localStorage.getItem(`cinemind_reaction_${movie.id}`) === 'like') {
+        localStorage.removeItem(`cinemind_reaction_${movie.id}`);
+      }
+    } catch {}
+    setIsLiked(nextLiked);
+    window.dispatchEvent(new CustomEvent('cinemind-reaction-updated', { detail: { itemId: movie.id } }));
+  };
+
+  // Always start at top of page & resolve trailer ID when viewing a movie
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    setIsInlineTrailerPlaying(false);
+    setIsTrailerOpen(false);
+    setResolvedYoutubeId(movie.trailerYoutubeId || null);
+    if (!movie.trailerYoutubeId) {
+      let active = true;
+      resolveTrailerYoutubeId(movie).then(id => {
+        if (active && id) setResolvedYoutubeId(id);
+      });
+      return () => { active = false; };
+    }
+  }, [movie.id]);
+
+  const activeYoutubeId = movie.trailerYoutubeId || resolvedYoutubeId;
+  const activeTrailerUrl = movie.trailerUrl || (activeYoutubeId ? `https://www.youtube.com/watch?v=${activeYoutubeId}` : `https://www.youtube.com/results?search_query=${encodeURIComponent(movie.title + ' official trailer ' + movie.year)}`);
+
   const isSaved = watchlist.some(m => m.id === movie.id);
-  
-  // Rating on 5-scale matching TasteDive (e.g. 2.3/5 or 4.4/5)
-  const displayRating = movie.rating
-    ? (movie.rating > 5 ? (movie.rating / 2).toFixed(1) : movie.rating.toFixed(1))
-    : '4.4';
+  const reactionCounts = getMovieReactionCounts(movie);
+  const accent = movie.colorAccent || '#E75A3C';
 
   const imdbScore = movie.rating
     ? (movie.rating > 5 ? movie.rating.toFixed(1) : (movie.rating * 2).toFixed(1))
@@ -94,82 +147,202 @@ export default function TasteDiveMovieDetailPage({
     <div className="w-full bg-white text-slate-900 min-h-screen text-left">
       
       {/* ========================================================================= */}
-      {/* 1. TASTEDIVE ORANGE DIAGONAL BACKDROP BANNER (Screenshots 1 & 4)          */}
+      {/* 1. VIBRANT MOVIE-TINTED FROSTED-BACKDROP HERO BANNER                      */}
       {/* ========================================================================= */}
-      <div className="relative w-full overflow-hidden bg-[#EA5434] text-white min-h-[300px] sm:min-h-[340px]">
-        
-        {/* Right side backdrop photo with exact TasteDive diagonal cut */}
-        <div 
-          className="absolute top-0 right-0 bottom-0 w-1/2 sm:w-7/12 lg:w-1/2 bg-cover bg-center"
-          style={{
-            backgroundImage: `url(${movie.backdrop || movie.poster})`,
-            clipPath: 'polygon(18% 0, 100% 0, 100% 100%, 0% 100%)'
-          }}
-        >
-          <div className="absolute inset-0 bg-black/25" />
-          
-          {/* Circular rating badge on bottom-right of backdrop (Screenshots 1 & 4) */}
-          <div className="absolute bottom-5 right-6 w-12 h-12 rounded-full bg-black/75 backdrop-blur-md text-white font-bold text-xs sm:text-sm flex items-center justify-center border border-white/20 shadow-lg">
-            {displayRating}/5
-          </div>
-        </div>
+      <div
+        style={{
+          background: `linear-gradient(125deg, ${accent}24 0%, #f8fafc 45%, ${accent}1a 100%)`
+        }}
+        className="relative w-full overflow-hidden border-b border-slate-200/80 dark:border-white/10"
+      >
+        {/* Full-Bleed Movie Backdrop with Movie-Color Frosted Gradient */}
+        {(movie.backdrop || movie.poster) && (
+          <>
+            <img
+              key={movie.id}
+              src={movie.backdrop || movie.poster}
+              alt=""
+              onError={(e) => {
+                const img = e.currentTarget;
+                if (movie.poster && img.src !== movie.poster) img.src = movie.poster;
+                else img.style.display = 'none';
+              }}
+              className="absolute inset-0 w-full h-full object-cover object-center opacity-55 dark:opacity-45 pointer-events-none scale-105"
+            />
+            <div
+              style={{
+                background: `linear-gradient(95deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.78) 42%, ${accent}26 75%, rgba(255,255,255,0.35) 100%)`
+              }}
+              className="absolute inset-0 pointer-events-none dark:hidden"
+            />
+            <div className="hidden dark:block absolute inset-0 bg-gradient-to-r from-[#06151f]/95 via-[#0a212e]/85 to-[#071822]/65 pointer-events-none" />
+          </>
+        )}
 
-        {/* Left side content inside max-w-7xl */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 relative z-10 flex flex-col justify-between min-h-[300px] sm:min-h-[340px]">
-          
-          <div>
-            {/* Breadcrumb matching TasteDive (Home > Movies > Title) */}
-            <div className="flex items-center gap-1.5 text-xs text-white/90 font-sans mb-4">
-              <span 
-                onClick={onBack}
-                className="hover:text-white cursor-pointer underline decoration-dotted transition-colors"
-              >
-                Home
-              </span>
-              <span>›</span>
-              <span 
-                onClick={onBack}
-                className="hover:text-white cursor-pointer underline decoration-dotted transition-colors"
-              >
-                Movies
-              </span>
-              <span>›</span>
-              <span className="font-semibold text-white truncate max-w-[200px] sm:max-w-none">
-                {movie.title}
-              </span>
+        {/* Ambient Movie-Accent Glow Orbs */}
+        <div
+          aria-hidden="true"
+          style={{ background: `radial-gradient(circle at 18% 25%, ${accent}38, transparent 55%)` }}
+          className="absolute inset-0 pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          style={{ background: `radial-gradient(circle at 88% 80%, ${accent}42, transparent 50%)` }}
+          className="absolute inset-0 pointer-events-none"
+        />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 relative z-10">
+          {/* Breadcrumb + Back */}
+          <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-white/75 font-sans mb-6">
+            <button
+              type="button"
+              onClick={onBack}
+              title={previousMovieTitle ? `Back to ${previousMovieTitle}` : 'Go back to previous view'}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 dark:bg-white/10 hover:bg-white dark:hover:bg-white/20 text-slate-800 dark:text-white border border-slate-200 dark:border-white/15 font-bold transition shadow-2xs cursor-pointer max-w-[180px]"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">{previousMovieTitle ? `Back: ${previousMovieTitle}` : 'Back'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={onGoHome || onBack}
+              className="hover:text-slate-900 dark:hover:text-white cursor-pointer transition-colors"
+            >
+              Home
+            </button>
+            <span>›</span>
+            <button
+              type="button"
+              onClick={onGoMovies || onBack}
+              className="hover:text-slate-900 dark:hover:text-white cursor-pointer transition-colors"
+            >
+              Movies
+            </button>
+            <span>›</span>
+            <span className="font-semibold text-slate-900 dark:text-white truncate">{movie.title}</span>
+          </div>
+
+          <div className="flex flex-col md:flex-row gap-7 lg:gap-9 items-start">
+            {/* Left: Crisp Poster */}
+            <div className="w-44 sm:w-52 md:w-56 aspect-[2/3] rounded-2xl overflow-hidden shrink-0 shadow-[0_20px_50px_rgba(15,23,42,0.22)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.8)] border border-white/80 dark:border-white/15 bg-slate-900 mx-auto md:mx-0">
+              <MoviePoster movie={movie} className="w-full h-full object-cover" />
             </div>
 
-            {/* Top action pills (••• and Edit) */}
-            <div className="flex items-center gap-2 mb-6">
-              <button 
-                type="button" 
-                className="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-xs font-bold transition cursor-pointer"
-                aria-label="More options"
-              >
-                •••
-              </button>
-              <button 
-                type="button" 
-                className="px-3.5 py-1 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-semibold transition cursor-pointer"
-              >
-                Edit
-              </button>
-            </div>
+            {/* Right: Title, Score Ring, Actions, Mood Tagline, Director */}
+            <div className="flex-1 min-w-0 space-y-5 w-full text-left">
+              <div>
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight font-brand">
+                  {movie.title}{' '}
+                  <span className="font-normal text-slate-500 dark:text-white/65">({movie.year})</span>
+                </h1>
 
-            {/* Title & Year */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight font-display max-w-lg drop-shadow-sm">
-              {movie.title}
-            </h1>
-            <div className="text-sm sm:text-base text-white/90 font-semibold tracking-wide mt-1">
-              {movie.year}
+                <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-600 dark:text-white/85 font-editorial">
+                  <span className="px-2 py-0.5 rounded border border-slate-400/70 dark:border-white/40 text-slate-800 dark:text-white text-[11px] font-mono font-bold uppercase tracking-wider">
+                    {movie.language}
+                  </span>
+                  <span className="text-slate-400">•</span>
+                  <span>{movie.genres?.join(', ')}</span>
+                  <span className="text-slate-400">•</span>
+                  <span className="font-mono">{movie.runtime || '2h 05m'}</span>
+                </div>
+              </div>
+
+              {/* Circular User Score Ring + Circular Action Buttons + Play Trailer */}
+              {(() => {
+                const scorePct = Math.round(((movie.rating ?? 8.0) > 5 ? (movie.rating ?? 8.0) * 10 : (movie.rating ?? 4.0) * 20));
+                const radius = 22;
+                const circ = 2 * Math.PI * radius;
+                const offset = circ - (scorePct / 100) * circ;
+                const ringColor = scorePct >= 75 ? '#21d07a' : scorePct >= 55 ? '#d2d531' : '#db2360';
+
+                return (
+                  <div className="flex flex-wrap items-center gap-4 sm:gap-5">
+                    <div className="flex items-center gap-2.5">
+                      <div className="relative w-14 h-14 rounded-full bg-slate-900 flex items-center justify-center shadow-lg">
+                        <svg className="w-14 h-14 -rotate-90" viewBox="0 0 56 56">
+                          <circle cx="28" cy="28" r={radius} stroke="#204529" strokeWidth="4" fill="none" />
+                          <circle
+                            cx="28"
+                            cy="28"
+                            r={radius}
+                            stroke={ringColor}
+                            strokeWidth="4"
+                            strokeLinecap="round"
+                            fill="none"
+                            strokeDasharray={circ}
+                            strokeDashoffset={offset}
+                          />
+                        </svg>
+                        <span className="absolute text-sm font-black font-mono text-white">
+                          {scorePct}<span className="text-[9px] align-top">%</span>
+                        </span>
+                      </div>
+                      <div className="text-xs font-bold leading-tight text-slate-900 dark:text-white">
+                        User<br />Score
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={handleToggleHeroLike}
+                        title={isLiked ? 'Unlike Film' : 'Like Film'}
+                        className={`w-11 h-11 rounded-full flex items-center justify-center transition shadow-md border cursor-pointer ${
+                          isLiked
+                            ? 'bg-rose-600 text-white border-rose-600'
+                            : 'bg-white/95 dark:bg-[#032541] hover:bg-slate-100 dark:hover:bg-[#05355c] text-slate-800 dark:text-white border-slate-200 dark:border-white/10'
+                        }`}
+                      >
+                        <Heart className={`w-4 h-4 ${isLiked ? 'fill-white' : ''}`} />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => onToggleWatchlist(movie)}
+                        title={isSaved ? 'Remove from Watchlist' : 'Bookmark Film'}
+                        className={`w-11 h-11 rounded-full flex items-center justify-center transition shadow-md border cursor-pointer ${
+                          isSaved
+                            ? 'bg-[#00D1B2] text-slate-950 border-[#00D1B2]'
+                            : 'bg-white/95 dark:bg-[#032541] hover:bg-slate-100 dark:hover:bg-[#05355c] text-slate-800 dark:text-white border-slate-200 dark:border-white/10'
+                        }`}
+                      >
+                        <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-current' : ''}`} />
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setIsTrailerOpen(true)}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-bold transition shadow-md cursor-pointer"
+                    >
+                      <Play className="w-3.5 h-3.5 fill-current" />
+                      <span>Play Trailer</span>
+                    </button>
+                  </div>
+                );
+              })()}
+
+              {/* Italic Mood Tagline */}
+              <div className="italic text-sm sm:text-base text-slate-600 dark:text-white/75 font-editorial">
+                {movie.mood?.join(' • ') || 'Curated Cinema'}
+                {movie.themes?.length ? ` — ${movie.themes.slice(0, 3).join(', ')}` : ''}
+              </div>
+
+              {/* Quick Credits Row */}
+              <div className="pt-1 flex flex-wrap gap-x-8 gap-y-2 text-sm">
+                <div>
+                  <div className="font-bold text-slate-900 dark:text-white">{movie.director || 'TMDB Curated'}</div>
+                  <div className="text-xs text-slate-500 dark:text-white/65">Director</div>
+                </div>
+                {movie.voteCount && (
+                  <div>
+                    <div className="font-bold text-slate-900 dark:text-white font-mono">{movie.voteCount}</div>
+                    <div className="text-xs text-slate-500 dark:text-white/65">Audience Votes</div>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
-
-          {/* Genres Line on bottom left */}
-          <div className="text-xs sm:text-sm text-white/95 font-medium tracking-wide pb-1">
-            {movie.genres?.join(' • ')}
-          </div>
-
         </div>
       </div>
 
@@ -182,10 +355,11 @@ export default function TasteDiveMovieDetailPage({
           {/* Left: 3-Reaction pill card */}
           <div className="flex items-center">
             <TasteDiveReactionButtons
+              key={movie.id}
               itemId={movie.id}
-              initialLikes={movie.likesCount ?? 1420}
-              initialMeh={movie.mehCount ?? 27}
-              initialDislike={movie.dislikeCount ?? 43}
+              initialLikes={reactionCounts.likes}
+              initialMeh={reactionCounts.meh}
+              initialDislike={reactionCounts.dislike}
               showCounts={true}
             />
           </div>
@@ -278,11 +452,11 @@ export default function TasteDiveMovieDetailPage({
 
             {/* Trailer Card (Screenshot 2) with Inline & Modal Playback */}
             <div className="rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md">
-              {isInlineTrailerPlaying && movie.trailerYoutubeId ? (
+              {isInlineTrailerPlaying && activeYoutubeId ? (
                 <div className="relative aspect-video w-full bg-black">
                   <iframe
                     className="w-full h-full"
-                    src={`https://www.youtube.com/embed/${movie.trailerYoutubeId}?autoplay=1&rel=0`}
+                    src={`https://www.youtube.com/embed/${activeYoutubeId}?autoplay=1&rel=0`}
                     title={`${movie.title} Trailer`}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
@@ -308,11 +482,14 @@ export default function TasteDiveMovieDetailPage({
                 </div>
               ) : (
                 <div 
-                  onClick={() => setIsInlineTrailerPlaying(true)}
+                  onClick={() => {
+                    if (activeYoutubeId) setIsInlineTrailerPlaying(true);
+                    else setIsTrailerOpen(true);
+                  }}
                   className="relative aspect-video w-full cursor-pointer group bg-slate-800"
                 >
                   <img 
-                    src={movie.backdrop || (movie.trailerYoutubeId ? `https://img.youtube.com/vi/${movie.trailerYoutubeId}/hqdefault.jpg` : movie.poster)} 
+                    src={movie.backdrop || (activeYoutubeId ? `https://img.youtube.com/vi/${activeYoutubeId}/hqdefault.jpg` : movie.poster)} 
                     alt={`${movie.title} trailer`} 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
                   />
@@ -340,7 +517,7 @@ export default function TasteDiveMovieDetailPage({
                     Modal ⛶
                   </button>
                   <a 
-                    href={movie.trailerUrl || `https://www.youtube.com/watch?v=${movie.trailerYoutubeId}`} 
+                    href={activeTrailerUrl} 
                     target="_blank" 
                     rel="noreferrer" 
                     onClick={e => e.stopPropagation()}
@@ -401,13 +578,6 @@ export default function TasteDiveMovieDetailPage({
         />
       </div>
 
-      {/* ========================================================================= */}
-      {/* 6. RECENT MOVIE LISTS (Curated Collections)                               */}
-      {/* ========================================================================= */}
-      <div id="tastedive-lists-section">
-        <TasteDiveRecentLists onSelectMovie={onSelectMovie} />
-      </div>
-
       {/* Trailer Modal Overlay */}
       {isTrailerOpen && (
         <div 
@@ -425,7 +595,7 @@ export default function TasteDiveMovieDetailPage({
               </div>
               <div className="flex items-center gap-2 shrink-0 ml-2">
                 <a
-                  href={movie.trailerUrl || `https://www.youtube.com/watch?v=${movie.trailerYoutubeId}`}
+                  href={activeTrailerUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="px-3 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm"
@@ -443,24 +613,24 @@ export default function TasteDiveMovieDetailPage({
             </div>
 
             <div className="aspect-video w-full bg-slate-950 flex items-center justify-center">
-              {movie.trailerYoutubeId ? (
+              {activeYoutubeId ? (
                 <iframe
                   className="w-full h-full"
-                  src={`https://www.youtube.com/embed/${movie.trailerYoutubeId}?autoplay=1&rel=0`}
+                  src={`https://www.youtube.com/embed/${activeYoutubeId}?autoplay=1&rel=0`}
                   title={`${movie.title} Trailer`}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                 />
               ) : (
                 <div className="text-center p-8 text-white">
-                  <p className="text-sm">Trailer ID not available for inline playback.</p>
+                  <p className="text-sm">Add your TMDB API key in <code className="px-1.5 py-0.5 bg-white/10 rounded">backend/.env</code> to stream inline, or watch directly on YouTube.</p>
                   <a
-                    href={`https://www.youtube.com/results?search_query=${encodeURIComponent(movie.title + ' official trailer ' + movie.year)}`}
+                    href={activeTrailerUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold"
                   >
-                    Search on YouTube ↗
+                    Watch on YouTube ↗
                   </a>
                 </div>
               )}
@@ -469,7 +639,7 @@ export default function TasteDiveMovieDetailPage({
             <div className="p-3 bg-slate-950 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
               <span>Official YouTube Player</span>
               <a
-                href={movie.trailerUrl || `https://www.youtube.com/watch?v=${movie.trailerYoutubeId}`}
+                href={activeTrailerUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="text-red-400 hover:text-red-300 font-bold underline"

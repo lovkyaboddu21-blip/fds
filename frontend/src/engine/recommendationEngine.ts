@@ -95,15 +95,30 @@ export function searchMovies(query: string, limit: number = 6): Movie[] {
   if (!query || !query.trim()) return [];
   const q = query.toLowerCase().trim();
 
-  return MOVIES.filter(m => {
-    return (
-      m.title.toLowerCase().includes(q) ||
-      m.director.toLowerCase().includes(q) ||
-      m.genres.some(g => g.toLowerCase().includes(q)) ||
-      m.themes.some(t => t.toLowerCase().includes(q)) ||
-      m.language.toLowerCase().includes(q)
-    );
-  }).slice(0, limit);
+  const scored: { movie: Movie; score: number }[] = [];
+  for (const m of MOVIES) {
+    const title = m.title.toLowerCase();
+    const words = title.split(/\s+/);
+    let score = 0;
+
+    if (title === q) score = 100;
+    else if (title.startsWith(q)) score = 80;
+    else if (words.some(w => w.startsWith(q))) score = 60;
+    else if (q.length >= 2 && title.includes(q)) score = 40;
+    else if (q.length >= 2) {
+      if (m.director.toLowerCase().includes(q)) score = 25;
+      else if (m.language.toLowerCase() === q || m.language.toLowerCase().startsWith(q)) score = 22;
+      else if (m.genres.some(g => g.toLowerCase().includes(q))) score = 18;
+      else if (q.length >= 3 && m.themes.some(t => t.toLowerCase().includes(q))) score = 12;
+    }
+
+    if (score > 0) {
+      scored.push({ movie: m, score });
+    }
+  }
+
+  scored.sort((a, b) => b.score - a.score || (b.movie.rating ?? 0) - (a.movie.rating ?? 0));
+  return scored.slice(0, limit).map(s => s.movie);
 }
 
 /**

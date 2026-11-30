@@ -488,6 +488,150 @@ app.get('/api/cinephile-wrapped', (req, res) => {
   });
 });
 
+const trailerCache = new Map();
+
+function getTmdbApiKey() {
+  if (process.env.TMDB_API_KEY) return process.env.TMDB_API_KEY.trim();
+  try {
+    const envPath = path.join(__dirname, '.env');
+    if (fs.existsSync(envPath)) {
+      const lines = fs.readFileSync(envPath, 'utf-8').split(/\r?\n/);
+      for (const line of lines) {
+        const m = line.match(/^\s*TMDB_API_KEY\s*=\s*(.+)\s*$/);
+        if (m) return m[1].replace(/^['"]|['"]$/g, '').trim();
+      }
+    }
+  } catch (_) {}
+  return '';
+}
+
+async function fetchJsonWithRetry(url, retries = 3) {
+  for (let i = 0; i < retries; i++) {
+    try {
+      const r = await fetch(url);
+      if (!r.ok) return null;
+      return await r.json();
+    } catch (err) {
+      if (i === retries - 1) throw err;
+      await new Promise(resolve => setTimeout(resolve, 250 * (i + 1)));
+    }
+  }
+  return null;
+}
+
+const TMDB_GENRE_MAP = {
+  28: 'Action', 12: 'Adventure', 16: 'Animation', 35: 'Comedy', 80: 'Crime',
+  99: 'Documentary', 18: 'Drama', 10751: 'Family', 14: 'Fantasy', 36: 'History',
+  27: 'Horror', 10402: 'Music', 9648: 'Mystery', 10749: 'Romance', 878: 'Sci-Fi',
+  53: 'Thriller', 10752: 'War', 37: 'Western'
+};
+const TMDB_LANG_MAP = {
+  te: 'Telugu', hi: 'Hindi', ta: 'Tamil', ml: 'Malayalam', en: 'English'
+};
+const tmdbSearchCache = new Map();
+
+// GET /api/tmdb-search?q=...
+app.get('/api/tmdb-search', async (req, res) => {
+  const apiKey = getTmdbApiKey();
+  const q = String(req.query.q || '').trim();
+  if (!apiKey || q.length < 2) {
+    return res.json({ status: 'ok', results: [] });
+  }
+  const cacheKey = q.toLowerCase();
+  if (tmdbSearchCache.has(cacheKey)) {
+    return res.json({ status: 'ok', results: tmdbSearchCache.get(cacheKey) });
+  }
+  try {
+    const searchUrl = `https://api.themoviedb.org/3/search/movie?api_key=${encodeURIComponent(apiKey)}&query=${encodeURIComponent(q)}&include_adult=false`;
+    const data = await fetchJsonWithRetry(searchUrl);
+    const raw = Array.isArray(data?.results) ? data.results.slice(0, 10) : [];
+    const results = raw
+      .filter(r => r.title && (r.poster_path || r.backdrop_path))
+      .map(r => {
+        const genres = (r.genre_ids || []).map(id => TMDB_GENRE_MAP[id]).filter(Boolean);
+        const safeGenres = genres.length > 0 ? genres : ['Drama'];
+        const lang = TMDB_LANG_MAP[r.original_language] || 'English';
+        const year = r.release_date ? parseInt(r.release_date.slice(0, 4), 10) : new Date().getFullYear();
+        const votes = r.vote_count ? (r.vote_count >= 1000 ? `${(r.vote_count / 1000).toFixed(1)}k` : String(r.vote_count)) : '1.2k';
+        return {
+          id: `tmdb-${r.id}`,
+          tmdbId: r.id,
+          title: r.title,
+          year: Number.isFinite(year) ? year : 2025,
+          language: lang,
+          runtime: '2h 15m',
+          director: 'TMDB Live',
+          genres: safeGenres,
+          themes: safeGenres.map(g => g.toLowerCase()),
+          mood: safeGenres.includes('Action') ? ['Adrenaline', 'Gritty'] : safeGenres.includes('Sci-Fi') || safeGenres.includes('Mystery') ? ['Cerebral', 'Tension-Filled'] : ['Heartfelt'],
+          overview: r.overview || `${r.title} (${year || 'New'})`,
+          poster: r.poster_path ? `https://image.tmdb.org/t/p/w500${r.poster_path}` : `https://image.tmdb.org/t/p/w500${r.backdrop_path}`,
+          backdrop: r.backdrop_path ? `https://image.tmdb.org/t/p/w1280${r.backdrop_path}` : `https://image.tmdb.org/t/p/w1280${r.poster_path}`,
+          rating: r.vote_average ? Number(r.vote_average.toFixed(1)) : 7.8,
+          voteCount: votes,
+          colorAccent: '#E75A3C'
+        };
+      });
+    tmdbSearchCache.set(cacheKey, results);
+    return res.json({ status: 'ok', results });
+  } catch (err) {
+    return res.status(500).json({ status: 'error', results: [] });
+  }
+});
+
+// GET /api/trailer?tmdbId=...&title=...&year=...
+app.get('/api/trailer', async (req, res) => {
+  const apiKey = getTmdbApiKey();
+  if (!apiKey) {
+    return res.json({ status: 'missing_key', youtubeId: null });
+  }
+
+  let tmdbId = req.query.tmdbId ? String(req.query.tmdbId).trim() : '';
+  const title = req.query.title ? String(req.query.title).trim() : '';
+  const year = req.query.year ? String(req.query.year).trim() : '';
+  const cacheKey = tmdbId || `${title}::${year}`;
+
+  if (trailerCache.has(cacheKey)) {
+    const cached = trailerCache.get(cacheKey);
+    return res.json({ status: 'ok', youtubeId: cached, trailerUrl: cached ? `https://www.youtube.com/watch?v=${cached}` : null });
+  }
+
+  try {
+    if (!tmdbId && title) {
+      const searchUrl = `https://api.themoviedb.org/3/search/movie?api_key=${encodeURIComponent(apiKey)}&query=${encodeURIComponent(title)}${year ? `&year=${encodeURIComponent(year)}` : ''}`;
+      const sData = await fetchJsonWithRetry(searchUrl);
+      if (sData?.results?.[0]?.id) {
+        tmdbId = String(sData.results[0].id);
+      }
+    }
+
+    if (!tmdbId) {
+      trailerCache.set(cacheKey, null);
+      return res.json({ status: 'not_found', youtubeId: null });
+    }
+
+    const vidUrl = `https://api.themoviedb.org/3/movie/${encodeURIComponent(tmdbId)}/videos?api_key=${encodeURIComponent(apiKey)}`;
+    const vData = await fetchJsonWithRetry(vidUrl);
+    const videos = Array.isArray(vData?.results) ? vData.results : [];
+    const ytVideos = videos.filter(v => v.site === 'YouTube' && v.key);
+    const best =
+      ytVideos.find(v => v.type === 'Trailer' && v.official) ||
+      ytVideos.find(v => v.type === 'Trailer') ||
+      ytVideos.find(v => v.type === 'Teaser') ||
+      ytVideos[0];
+
+    const youtubeId = best ? best.key : null;
+    trailerCache.set(cacheKey, youtubeId);
+    return res.json({
+      status: 'ok',
+      youtubeId,
+      trailerUrl: youtubeId ? `https://www.youtube.com/watch?v=${youtubeId}` : null
+    });
+  } catch (err) {
+    return res.status(500).json({ status: 'error', youtubeId: null });
+  }
+});
+
 // Start Server
 app.listen(PORT, () => {
   console.log(`\n============================================================`);
